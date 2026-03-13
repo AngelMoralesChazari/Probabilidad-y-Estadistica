@@ -245,7 +245,7 @@ class Venn2App:
                 messagebox.showerror("Error", "|A ∩ B| no puede ser mayor que |A| ni que |B|.")
                 return
 
-            # Universo puede ser vacío (opcional)
+            # Universo puede ser vacío 
             U_texto = self.entry_U.get().strip()
             U = None
             if U_texto:
@@ -325,7 +325,7 @@ class Venn2App:
             ax.text(-2.7, 1.6, f"U (fuera: {fuera})",
                     fontsize=9, ha="left", va="center")
 
-        # Círculos A y B (más pequeños y mejor separados)
+        # Círculos A y B 
         radio = 1.0
         circle_A = Circle((-0.9, 0), radio, color="#3498db", alpha=0.5)
         circle_B = Circle((0.9, 0), radio, color="#e74c3c", alpha=0.5)
