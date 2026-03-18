@@ -26,16 +26,16 @@ class AplicacionDistribucionNormal:
         self.fuente_botones = ('Arial', 10)
 
         # Valores por defecto solicitados: μ=0, σ=1, límites -1 y 1
-        self.media = tk.DoubleVar(value=0.0)
-        self.desviacion = tk.DoubleVar(value=1.0)
-        self.probabilidad = tk.DoubleVar(value=0.95)
-        self.limite_inferior = tk.DoubleVar(value=-1.0)
-        self.limite_superior = tk.DoubleVar(value=1.0)
+        self.media = tk.DoubleVar(value = 0.0)
+        self.desviacion = tk.DoubleVar(value = 1.0)
+        self.probabilidad = tk.DoubleVar(value = 0.95)
+        self.limite_inferior = tk.DoubleVar(value = -1.0)
+        self.limite_superior = tk.DoubleVar(value = 1.0)
 
         # Variables para intervalo entre z1 y z2 (opcional)
-        self.usar_intervalo_z = tk.BooleanVar(value=False)
-        self.z1 = tk.DoubleVar(value=-1.0)
-        self.z2 = tk.DoubleVar(value=1.0)
+        self.usar_intervalo_z = tk.BooleanVar(value = False)
+        self.z1 = tk.DoubleVar(value = -1.0)
+        self.z2 = tk.DoubleVar(value = 1.0)
 
         self.crear_interfaz()
         self.actualizar_grafica()
@@ -53,38 +53,34 @@ class AplicacionDistribucionNormal:
         estilo.configure('TEntry', font=self.fuente_mediana)
 
         # Marco principal
-        marco_principal = ttk.Frame(self.raiz, padding="10")
-        marco_principal.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        marco_principal = ttk.Frame(self.raiz, padding = "10")
+        marco_principal.pack(fill = tk.BOTH, expand = True, padx = 10, pady = 10)
 
         # Marco de controles
-        marco_controles = ttk.LabelFrame(
-            marco_principal, text="PARÁMETROS DE LA DISTRIBUCIÓN", padding="10"
-        )
-        marco_controles.pack(fill=tk.X, pady=(0, 15))
+        marco_controles = ttk.LabelFrame(marco_principal, text = "PARÁMETROS DE LA DISTRIBUCIÓN", padding = "10")
+        marco_controles.pack(fill = tk.X, pady = (0, 15))
 
         # MEDIA
         frame_media = ttk.Frame(marco_controles)
-        frame_media.pack(fill=tk.X, pady=8)
+        frame_media.pack(fill = tk.X, pady = 8)
 
-        ttk.Label(frame_media, text="Media (μ):").pack(side=tk.LEFT, padx=(0, 15))
+        ttk.Label(frame_media, text = "Media (μ):").pack(side = tk.LEFT, padx = (0, 15))
         self.deslizador_media = ttk.Scale(
             frame_media,
-            from_=-50,
-            to=50,
-            variable=self.media,
-            orient=tk.HORIZONTAL,
-            command=self.actualizar_desde_deslizador,
-            length=400
+            from_ = -50,
+            to = 50,
+            variable = self.media,
+            orient = tk.HORIZONTAL,
+            command = self.actualizar_desde_deslizador,
+            length = 400
         )
-        self.deslizador_media.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 15))
-        self.entrada_media = ttk.Entry(
-            frame_media, textvariable=self.media, width=12, font=self.fuente_mediana
-        )
-        self.entrada_media.pack(side=tk.LEFT, padx=(0, 10))
+        self.deslizador_media.pack(side = tk.LEFT, fill = tk.X, expand = True, padx = (0, 15))
+        self.entrada_media = ttk.Entry(frame_media, textvariable = self.media, width = 12, font = self.fuente_mediana)
+        self.entrada_media.pack(side = tk.LEFT, padx = (0, 10))
 
         # DESVIACIÓN ESTÁNDAR
         frame_desviacion = ttk.Frame(marco_controles)
-        frame_desviacion.pack(fill=tk.X, pady=8)
+        frame_desviacion.pack(fill = tk.X, pady = 8)
 
         ttk.Label(frame_desviacion, text="Desviación Estándar (σ):").pack(side=tk.LEFT, padx=(0, 15))
         self.deslizador_desviacion = ttk.Scale(

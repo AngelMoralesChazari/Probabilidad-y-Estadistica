@@ -40,7 +40,6 @@ class AplicacionPoisson:
         
         # Panel izquierdo - Controles
         panel_controles = ttk.Frame(marco_principal, width=450)
-        # <-- eliminado pack_propagate(False) para que el panel se adapte y la sección resultados no se corte
         panel_controles.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 15), pady=6)
         
         # Panel derecho - Gráfica
