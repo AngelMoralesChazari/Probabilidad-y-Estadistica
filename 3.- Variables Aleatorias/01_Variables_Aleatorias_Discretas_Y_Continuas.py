@@ -39,7 +39,7 @@ class VariablesAleatoriasInteractivoApp:
         self.crear_tab_discreta()
         self.crear_tab_continua()
 
-    # ===================== TAB DISCRETA =====================
+    # ===================== TAB DISCRETA ====================
 
     def crear_tab_discreta(self):
         frame = self.tab_discreta
@@ -147,7 +147,6 @@ class VariablesAleatoriasInteractivoApp:
         self.tree_discreta.heading("p", text="P(X=x)")
         self.tree_discreta.heading("x*p", text="x·P(X=x)")
         self.tree_discreta.heading("(x-μ)^2*p", text="(x-μ)²·P(X=x) (desp.)")
-
         self.tree_discreta.column("x", width=60, anchor="center")
         self.tree_discreta.column("p", width=80, anchor="center")
         self.tree_discreta.column("x*p", width=100, anchor="center")
