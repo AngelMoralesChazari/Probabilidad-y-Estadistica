@@ -39,7 +39,7 @@ class VariablesAleatoriasInteractivoApp:
         self.crear_tab_discreta()
         self.crear_tab_continua()
 
-    # ===================== TAB DISCRETA =========
+    # ===================== TAB DISCRETA ========
 
     def crear_tab_discreta(self):
         frame = self.tab_discreta
