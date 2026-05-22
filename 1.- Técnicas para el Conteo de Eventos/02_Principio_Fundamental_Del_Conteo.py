@@ -100,7 +100,7 @@ class PrincipioConteoApp:
         self.campos_eventos = []
         self.crear_campos_eventos()
 
-        # ---- Sección de resultados 
+        # Sección de resultados 
         resultados_frame = tk.Frame(main_frame, bg="#f0f0f0")
         resultados_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
