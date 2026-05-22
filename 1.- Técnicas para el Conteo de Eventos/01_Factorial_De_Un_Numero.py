@@ -82,7 +82,7 @@ class FactorialApp:
         tk.Label(left_frame, text="📋 Tabla de Factoriales:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(anchor='w', pady=(10,5))
         
-        # Frame tabla con scrollbar
+        # tabla con scrollbar
         table_frame = tk.Frame(left_frame)
         table_frame.pack(fill='both', expand=True)
         
