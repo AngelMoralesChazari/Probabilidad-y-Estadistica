@@ -11,7 +11,7 @@ class PrincipioConteoApp:
         self.root.geometry("1000x700")
         self.root.configure(bg="#f0f0f0")
 
-        # Estilo ttk
+        # Estilo 
         style = ttk.Style()
         style.theme_use("clam")
 
