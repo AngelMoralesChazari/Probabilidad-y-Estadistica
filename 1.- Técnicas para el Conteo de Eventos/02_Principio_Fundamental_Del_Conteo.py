@@ -93,7 +93,7 @@ class PrincipioConteoApp:
         )
         btn_limpiar.pack(side="left", padx=10)
 
-        # ---- Sección de entrada de opciones por evento ----
+        # ---- Sección de entrada de opciones por evento 
         self.eventos_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         self.eventos_frame.pack(fill="x", padx=5, pady=5)
 
