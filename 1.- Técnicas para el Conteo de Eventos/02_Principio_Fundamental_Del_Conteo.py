@@ -168,7 +168,7 @@ class PrincipioConteoApp:
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar_table.pack(side="right", fill="y")
 
-        # ---- Derecha: gráfica 
+        # Derecha: gráfica 
         right_frame = tk.Frame(resultados_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
