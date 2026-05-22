@@ -98,7 +98,7 @@ class PrincipioConteoApp:
         self.eventos_frame.pack(fill="x", padx=5, pady=5)
 
         self.campos_eventos = []
-        self.crear_campos_eventos()  # inicial
+        self.crear_campos_eventos()
 
         # ---- Sección de resultados (izquierda texto/tabla, derecha gráfica) ----
         resultados_frame = tk.Frame(main_frame, bg="#f0f0f0")
