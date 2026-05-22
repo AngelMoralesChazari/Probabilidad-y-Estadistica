@@ -39,7 +39,7 @@ class PrincipioConteoApp:
         )
         desc_label.pack(pady=(0, 10))
 
-        # ---- Sección configuración número de eventos ----
+        # ---- Sección configuración número de eventos 
         config_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         config_frame.pack(fill="x", padx=5, pady=5)
 
