@@ -280,7 +280,7 @@ class PrincipioConteoApp:
             descripciones.append(desc)
             opciones.append(n)
 
-        # Calcular total (producto
+        # Calcular total (
         total = 1
         for n in opciones:
             total *= n
