@@ -44,7 +44,6 @@ def nombre_para_boton(nombre_archivo):
 def lanzar_programa(archivo_py):
     global current_process
 
-    # Si ya hay un programa corriendo, lo intentamos cerrar
     if current_process is not None and current_process.poll() is None:
         try:
             current_process.terminate()
@@ -57,7 +56,6 @@ def lanzar_programa(archivo_py):
         messagebox.showerror("Error", f"No se encontró el archivo:\n{ruta}")
         return
 
-    # Lanzar el nuevo programa con el mismo intérprete de Python
     try:
         current_process = subprocess.Popen([sys.executable, ruta], cwd=BASE_DIR)
     except Exception as e:
@@ -67,7 +65,6 @@ def lanzar_programa(archivo_py):
 
 def salir(root):
     global current_process
-    # Cerrar programa activo (si lo hay)
     if current_process is not None and current_process.poll() is None:
         try:
             current_process.terminate()
