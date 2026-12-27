@@ -18,7 +18,6 @@ class Venn2App:
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         title_label = tk.Label(
             main_frame,
             text="Diagrama de Venn con 2 conjuntos (A y B)",
@@ -37,11 +36,9 @@ class Venn2App:
         )
         desc_label.pack(pady=(0, 10))
 
-        # Entradas 
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
-        # |U|
         tk.Label(
             input_frame,
             text="Tamaño del universo |U| (opcional):",
@@ -52,7 +49,6 @@ class Venn2App:
         self.entry_U = tk.Entry(input_frame, font=("Arial", 10), width=8)
         self.entry_U.grid(row=0, column=1, padx=5, pady=5)
 
-        # |A|
         tk.Label(
             input_frame,
             text="|A|:",
@@ -64,7 +60,6 @@ class Venn2App:
         self.entry_A.insert(0, "30")
         self.entry_A.grid(row=1, column=1, padx=5, pady=5)
 
-        # |B|
         tk.Label(
             input_frame,
             text="|B|:",
@@ -76,7 +71,6 @@ class Venn2App:
         self.entry_B.insert(0, "25")
         self.entry_B.grid(row=1, column=3, padx=5, pady=5)
 
-        # |A ∩ B|
         tk.Label(
             input_frame,
             text="|A ∩ B|:",
@@ -88,7 +82,6 @@ class Venn2App:
         self.entry_AB.insert(0, "10")
         self.entry_AB.grid(row=1, column=5, padx=5, pady=5)
 
-        # Botones
         btn_calc = tk.Button(
             input_frame,
             text="Calcular regiones",
@@ -122,11 +115,9 @@ class Venn2App:
         )
         btn_limpiar.grid(row=2, column=4, columnspan=2, padx=10, pady=10, sticky="e")
 
-        # ---- Resultados: izquierda tabla/texto, derecha diagrama ----
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -139,7 +130,6 @@ class Venn2App:
         )
         self.label_resumen.pack(pady=(10, 5))
 
-        # Tabla
         table_frame = tk.Frame(left_frame, bg="#ffffff")
         table_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -163,7 +153,6 @@ class Venn2App:
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar_table.pack(side="right", fill="y")
 
-        # Texto explicativo
         tk.Label(
             left_frame,
             text="Explicación:",
@@ -179,7 +168,6 @@ class Venn2App:
         )
         self.text_explicacion.pack(fill="x", padx=10, pady=5)
 
-        # Derecha - diagrama
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
