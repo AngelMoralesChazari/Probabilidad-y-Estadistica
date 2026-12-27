@@ -18,7 +18,6 @@ class ProbabilidadBasicaApp:
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         title_label = tk.Label(
             main_frame,
             text="Probabilidad Básica",
@@ -37,11 +36,9 @@ class ProbabilidadBasicaApp:
         )
         desc_label.pack(pady=(0, 10))
 
-        # ---- Entradas ----
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
-        # Casos posibles
         tk.Label(
             input_frame,
             text="Casos posibles (espacio muestral):",
@@ -53,7 +50,6 @@ class ProbabilidadBasicaApp:
         self.entry_posibles.insert(0, "52")
         self.entry_posibles.grid(row=0, column=1, padx=10, pady=10)
 
-        # Casos favorables
         tk.Label(
             input_frame,
             text="Casos favorables (evento A):",
@@ -65,7 +61,6 @@ class ProbabilidadBasicaApp:
         self.entry_favorables.insert(0, "13")
         self.entry_favorables.grid(row=1, column=1, padx=10, pady=10)
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=0, columnspan=2, pady=10)
 
@@ -113,11 +108,9 @@ class ProbabilidadBasicaApp:
         )
         btn_limpiar.pack(side="left", padx=5)
 
-        # ---- Resultados ----
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda: texto y tabla
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -129,7 +122,6 @@ class ProbabilidadBasicaApp:
             fg="#2c3e50"
         ).pack(pady=(10, 5))
 
-        # Tabla
         table_frame = tk.Frame(left_frame, bg="#ffffff")
         table_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -147,7 +139,6 @@ class ProbabilidadBasicaApp:
 
         self.tree.pack(fill="both", expand=True)
 
-        # Explicación
         tk.Label(
             left_frame,
             text="Explicación paso a paso:",
