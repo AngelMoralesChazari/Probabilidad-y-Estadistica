@@ -11,14 +11,12 @@ class OrdenacionesApp:
         self.root.geometry("950x650")
         self.root.configure(bg="#f0f0f0")
 
-        # Estilo
         style = ttk.Style()
         style.theme_use("clam")
 
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         title_label = tk.Label(
             main_frame,
             text="Conteo de Ordenaciones de Eventos",
@@ -40,7 +38,6 @@ class OrdenacionesApp:
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
-        # n
         tk.Label(
             input_frame,
             text="Número total de elementos (n):",
@@ -52,7 +49,6 @@ class OrdenacionesApp:
         self.entry_n.insert(0, "5")
         self.entry_n.pack(side="left", padx=5)
 
-        # k
         tk.Label(
             input_frame,
             text="Elementos en la ordenación (k):",
@@ -97,11 +93,9 @@ class OrdenacionesApp:
         )
         btn_limpiar.pack(side="left", padx=10)
 
-        # ---- Resultados: izquierda (texto/tabla) y derecha (gráfica) ----
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -114,7 +108,6 @@ class OrdenacionesApp:
         )
         self.label_resultado.pack(pady=(10, 5))
 
-        # Cálculo paso a paso
         tk.Label(
             left_frame,
             text="Cálculo paso a paso:",
@@ -130,7 +123,6 @@ class OrdenacionesApp:
         )
         self.text_pasos.pack(fill="x", padx=10, pady=5)
 
-        # Tabla resumen
         tk.Label(
             left_frame,
             text="Resumen de valores:",
@@ -165,7 +157,6 @@ class OrdenacionesApp:
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar_table.pack(side="right", fill="y")
 
-        # Derecha - gráfica
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -179,7 +170,6 @@ class OrdenacionesApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---- Info teórica ----
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
