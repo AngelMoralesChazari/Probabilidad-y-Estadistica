@@ -27,7 +27,6 @@ class DistribucionesDiscretasApp:
             fg="#2c3e50"
         ).pack(pady=5)
 
-        # Notebook con 3 pestañas
         self.notebook = ttk.Notebook(main_frame)
         self.notebook.pack(fill="both", expand=True, pady=10)
 
@@ -43,7 +42,6 @@ class DistribucionesDiscretasApp:
         self.crear_tab_poisson()
         self.crear_tab_geometrica()
 
-    # ===================== BINOMIAL =====================
 
     def crear_tab_binomial(self):
         frame = self.tab_binomial
@@ -65,7 +63,6 @@ class DistribucionesDiscretasApp:
             wraplength=1000
         ).pack(pady=(0, 10))
 
-        # Entradas
         input_frame = tk.Frame(frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=10, pady=5)
 
@@ -113,7 +110,6 @@ class DistribucionesDiscretasApp:
         self.entry_k2_binom.grid(row=1, column=3, padx=5, pady=8)
         self.entry_k2_binom.insert(0, "7")
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=0, columnspan=4, pady=10)
 
@@ -147,7 +143,6 @@ class DistribucionesDiscretasApp:
             command=self.limpiar_binomial
         ).pack(side="left", padx=5)
 
-        # Resultados
         results_frame = tk.Frame(frame, bg="#fff5f5")
         results_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -164,7 +159,6 @@ class DistribucionesDiscretasApp:
         self.text_binom = tk.Text(left_frame, height=12, font=("Courier", 10), wrap="word")
         self.text_binom.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Tabla
         tk.Label(
             left_frame,
             text="Tabla de probabilidades:",
@@ -188,7 +182,6 @@ class DistribucionesDiscretasApp:
 
         self.tree_binom.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -245,7 +238,6 @@ class DistribucionesDiscretasApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Calcular probabilidades
         def binom_pmf(n, p, k):
             return comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
 
@@ -256,7 +248,6 @@ class DistribucionesDiscretasApp:
         varianza = n * p * (1 - p)
         desv = varianza ** 0.5
 
-        # Texto
         self.text_binom.delete("1.0", tk.END)
         txt = f"Distribución: X ~ Binomial(n={n}, p={p:.4f})\n\n"
         txt += f"Media E[X] = n·p = {media:.4f}\n"
@@ -268,7 +259,6 @@ class DistribucionesDiscretasApp:
         txt += f"            = {prob_acum_k2:.6f}\n"
         self.text_binom.insert(tk.END, txt)
 
-        # Tabla
         self.tree_binom.delete(*self.tree_binom.get_children())
         acum = 0.0
         for i in range(n + 1):
@@ -276,7 +266,6 @@ class DistribucionesDiscretasApp:
             acum += pi
             self.tree_binom.insert("", "end", values=(i, f"{pi:.6f}", f"{acum:.6f}"))
 
-        # Gráfico
         self.dibujar_grafico_binomial(n, p)
 
     def dibujar_grafico_binomial(self, n, p):
@@ -301,7 +290,6 @@ class DistribucionesDiscretasApp:
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ===================== POISSON =====================
 
     def crear_tab_poisson(self):
         frame = self.tab_poisson
@@ -323,7 +311,6 @@ class DistribucionesDiscretasApp:
             wraplength=1000
         ).pack(pady=(0, 10))
 
-        # Entradas
         input_frame = tk.Frame(frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=10, pady=5)
 
@@ -360,7 +347,6 @@ class DistribucionesDiscretasApp:
         self.entry_k2_poisson.grid(row=1, column=1, padx=5, pady=8)
         self.entry_k2_poisson.insert(0, "5")
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=0, columnspan=4, pady=10)
 
