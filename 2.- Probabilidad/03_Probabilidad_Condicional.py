@@ -17,7 +17,6 @@ class ProbabilidadCondicionalApp:
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         tk.Label(
             main_frame,
             text="Probabilidad Condicional",
@@ -34,11 +33,9 @@ class ProbabilidadCondicionalApp:
             fg="#34495e"
         ).pack(pady=(0, 10))
 
-        # ---------- Entradas ----------
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
-        # P(A)
         tk.Label(
             input_frame,
             text="P(A):",
@@ -50,7 +47,6 @@ class ProbabilidadCondicionalApp:
         self.entry_PA.insert(0, "0.6")
         self.entry_PA.grid(row=0, column=1, padx=5, pady=8)
 
-        # P(B)
         tk.Label(
             input_frame,
             text="P(B):",
@@ -62,7 +58,6 @@ class ProbabilidadCondicionalApp:
         self.entry_PB.insert(0, "0.5")
         self.entry_PB.grid(row=0, column=3, padx=5, pady=8)
 
-        # P(A ∩ B)
         tk.Label(
             input_frame,
             text="P(A ∩ B):",
@@ -74,7 +69,6 @@ class ProbabilidadCondicionalApp:
         self.entry_PAB.insert(0, "0.3")
         self.entry_PAB.grid(row=1, column=1, padx=5, pady=8)
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=0, columnspan=4, pady=10)
 
@@ -118,11 +112,9 @@ class ProbabilidadCondicionalApp:
             command=self.limpiar
         ).pack(side="left", padx=5)
 
-        # ---------- Resultados ----------
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda: texto
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -142,7 +134,6 @@ class ProbabilidadCondicionalApp:
         )
         self.text_resultados.pack(fill="both", expand=True, padx=10, pady=5)
 
-        # Derecha: gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
