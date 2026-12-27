@@ -7,7 +7,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 class CombinacionesApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("🧩 Conteo de Combinaciones de Eventos")
+        self.root.title("Conteo de Combinaciones de Eventos")
         self.root.geometry("950x650")
         self.root.configure(bg="#f0f0f0")
 
@@ -20,7 +20,7 @@ class CombinacionesApp:
         # Título
         title_label = tk.Label(
             main_frame,
-            text="🧩 Combinaciones: Elegir sin importar el orden",
+            text="Combinaciones: Elegir sin importar el orden",
             font=("Arial", 20, "bold"),
             bg="#f0f0f0",
             fg="#2c3e50"
@@ -124,7 +124,7 @@ class CombinacionesApp:
         # Cálculo paso a paso
         tk.Label(
             left_frame,
-            text="📝 Cálculo paso a paso:",
+            text="Cálculo paso a paso:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(5, 0))
@@ -140,7 +140,7 @@ class CombinacionesApp:
         # Tabla resumen
         tk.Label(
             left_frame,
-            text="📋 Resumen de valores:",
+            text="Resumen de valores:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(10, 0))
@@ -182,7 +182,7 @@ class CombinacionesApp:
 
         tk.Label(
             right_frame,
-            text="📈 Comparación combinaciones vs permutaciones:",
+            text="Comparación combinaciones vs permutaciones:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -195,7 +195,7 @@ class CombinacionesApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Combinaciones (sin orden):\n"
+            "Combinaciones (sin orden):\n"
             "Si tenemos n elementos distintos y queremos ELEGIR k de ellos, sin importar el orden, usamos:\n"
             "  C(n, k) = n! / (k! · (n - k)!)\n"
             "Ejemplo: n = 5 estudiantes y elegimos k = 3 para formar un equipo.\n"
