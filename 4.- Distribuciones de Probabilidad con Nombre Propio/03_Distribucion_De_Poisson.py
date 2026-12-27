@@ -12,13 +12,11 @@ class AplicacionPoisson:
         self.raiz.title("Distribución de Poisson - Calculadora y Visualización")
         self.raiz.geometry("1200x800")
         
-        # Configurar fuentes más grandes
         self.fuente_grande = ('Arial', 14)
         self.fuente_mediana = ('Arial', 12)
         self.fuente_titulo = ('Arial', 16, 'bold')
         self.fuente_resultados = ('Consolas', 12)
         
-        # Variables
         self.lambda_val = tk.DoubleVar(value=2.0)
         self.n_ensayos = tk.IntVar(value=100)
         self.p_exito = tk.DoubleVar(value=0.02)
@@ -27,28 +25,22 @@ class AplicacionPoisson:
         self.k_minimo = tk.IntVar(value=2)
         self.k_maximo = tk.IntVar(value=5)
         
-        # Almacenar referencias a los entries
         self.entries = {}
         
         self.crear_interfaz()
         self.actualizar_grafica()
     
     def crear_interfaz(self):
-        # Marco principal
         marco_principal = ttk.Frame(self.raiz, padding="15")
         marco_principal.pack(fill=tk.BOTH, expand=True)
         
-        # Panel izquierdo - Controles
         panel_controles = ttk.Frame(marco_principal, width=450)
         panel_controles.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 15), pady=6)
         
-        # Panel derecho - Gráfica
         panel_grafica = ttk.Frame(marco_principal)
         panel_grafica.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
         
-        # ===== PANEL DE CONTROLES =====
         
-        # Sección: Distribución Poisson Directa
         marco_poisson = ttk.LabelFrame(panel_controles, text="Distribución Poisson Directa", padding="12")
         marco_poisson.pack(fill=tk.X, pady=(0, 10))
         
@@ -61,7 +53,6 @@ class AplicacionPoisson:
         self.entries['lambda'].pack(side=tk.LEFT, pady=3)
         ttk.Label(frame_lambda, text="(0.1 - 20)", font=('Arial', 11)).pack(side=tk.LEFT, padx=(8,0))
         
-        # Tipo de probabilidad
         ttk.Label(marco_poisson, text="Tipo de probabilidad:", font=self.fuente_mediana).pack(anchor=tk.W, pady=(10,6))
         frame_tipo = ttk.Frame(marco_poisson)
         frame_tipo.pack(fill=tk.X)
@@ -73,14 +64,12 @@ class AplicacionPoisson:
         ttk.Radiobutton(frame_tipo, text="P(X ≥ k)", variable=self.tipo_probabilidad, 
                        value=">=", command=self.actualizar_controles, style="TRadiobutton").pack(side=tk.LEFT, padx=(12,0))
         
-        # Valor k
         ttk.Label(marco_poisson, text="Valor de k:", font=self.fuente_mediana).pack(anchor=tk.W, pady=(10,6))
         ttk.Scale(marco_poisson, from_=0, to=20, variable=self.k_valor, 
                  orient=tk.HORIZONTAL, command=self.actualizar_desde_control).pack(fill=tk.X, pady=6)
         self.entries['k_valor'] = ttk.Entry(marco_poisson, textvariable=self.k_valor, width=12, font=self.fuente_mediana)
         self.entries['k_valor'].pack(anchor=tk.W, pady=3)
         
-        # Sección: Aproximación Poisson de Binomial
         marco_binomial = ttk.LabelFrame(panel_controles, text="Aproximación Poisson de Binomial", padding="12")
         marco_binomial.pack(fill=tk.X, pady=(0, 10))
         
@@ -96,7 +85,6 @@ class AplicacionPoisson:
         self.entries['p_exito'] = ttk.Entry(marco_binomial, textvariable=self.p_exito, width=12, font=self.fuente_mediana)
         self.entries['p_exito'].pack(anchor=tk.W, pady=3)
         
-        # Sección: Rango para probabilidad acumulada
         marco_rango = ttk.LabelFrame(panel_controles, text="Probabilidad en Rango", padding="12")
         marco_rango.pack(fill=tk.X, pady=(0, 10))
         
@@ -112,7 +100,6 @@ class AplicacionPoisson:
         self.entries['k_maximo'] = ttk.Entry(marco_rango, textvariable=self.k_maximo, width=12, font=self.fuente_mediana)
         self.entries['k_maximo'].pack(anchor=tk.W, pady=3)
         
-        # Botones de acción
         marco_botones = ttk.Frame(panel_controles)
         marco_botones.pack(fill=tk.X, pady=(10,0))
         
