@@ -215,7 +215,6 @@ class CombinacionesApp:
         self.calcular()
 
     def calcular(self):
-        # Leer n y k
         try:
             n = int(self.entry_n.get())
             k = int(self.entry_k.get())
@@ -244,20 +243,16 @@ class CombinacionesApp:
             messagebox.showerror("Error", "n debe ser entero positivo y k entero no negativo.")
             return
 
-        # Factoriales
         n_fact = math.factorial(n)
         k_fact = math.factorial(k)
         n_k_fact = math.factorial(n - k)
 
-        # Combinaciones y permutaciones
         c_nk = n_fact // (k_fact * n_k_fact)
-        p_nk = n_fact // n_k_fact  # P(n,k)
+        p_nk = n_fact // n_k_fact
 
-        # Mostrar resultados principales
         self.label_cnk.config(text=f"C({n}, {k}) = {c_nk:,}".replace(",", " "))
         self.label_pnk.config(text=f"P({n}, {k}) = {p_nk:,}   (permutaciones)".replace(",", " "))
 
-        # Texto paso a paso
         self.text_pasos.delete("1.0", tk.END)
 
         pasos = []
@@ -290,7 +285,6 @@ class CombinacionesApp:
 
         self.text_pasos.insert(tk.END, "\n".join(pasos))
 
-        # Tabla
         self.tree.delete(*self.tree.get_children())
         self.tree.insert(
             "",
@@ -306,7 +300,6 @@ class CombinacionesApp:
             )
         )
 
-        # Gráfica
         self.crear_grafica(c_nk, p_nk)
 
     def crear_grafica(self, c_nk, p_nk):
