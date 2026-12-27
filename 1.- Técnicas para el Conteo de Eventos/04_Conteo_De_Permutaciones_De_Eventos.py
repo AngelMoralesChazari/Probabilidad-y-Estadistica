@@ -190,14 +190,11 @@ class PermutacionesRepeticionApp:
             messagebox.showerror("Error", "Por favor ingresa una palabra o secuencia de símbolos.")
             return
 
-        # Para facilidad visual, usamos mayúsculas
         texto = texto.upper()
 
-        # Contar frecuencias
         conteo = Counter(texto)
         n = len(texto)
 
-        # Evitar casos ridículamente largos
         if n > 20:
             messagebox.showwarning(
                 "Advertencia",
@@ -209,23 +206,19 @@ class PermutacionesRepeticionApp:
             self.entry_palabra.delete(0, tk.END)
             self.entry_palabra.insert(0, texto)
 
-        # Listas ordenadas por símbolo
         simbolos = sorted(conteo.keys())
         frecuencias = [conteo[s] for s in simbolos]
 
-        # Cálculo del número de permutaciones
         n_fact = math.factorial(n)
         denominador = 1
         for ni in frecuencias:
             denominador *= math.factorial(ni)
         permutaciones = n_fact // denominador
 
-        # Mostrar resultado principal
         self.label_resultado.config(
             text=f"Permutaciones distintas: {permutaciones:,}".replace(",", " ")
         )
 
-        # Mostrar pasos
         self.text_pasos.delete("1.0", tk.END)
 
         pasos = []
@@ -264,16 +257,13 @@ class PermutacionesRepeticionApp:
 
         self.text_pasos.insert(tk.END, "\n".join(pasos))
 
-        # Llenar tabla
         self.tree.delete(*self.tree.get_children())
         for s, f in zip(simbolos, frecuencias):
             self.tree.insert("", "end", values=(s, f))
 
-        # Crear gráfica
         self.crear_grafica(simbolos, frecuencias)
 
     def crear_grafica(self, simbolos, frecuencias):
-        # Limpiar gráfica anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
 
