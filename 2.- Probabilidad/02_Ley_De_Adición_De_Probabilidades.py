@@ -159,7 +159,6 @@ class LeyAdicionApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---------- Info teórica ----------
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -182,7 +181,6 @@ class LeyAdicionApp:
             wraplength=850
         ).pack(fill="x", padx=10, pady=8)
 
-    # ---------- Lógica ----------
 
     def toggle_excluyentes(self):
         """Si se marcan excluyentes, fijar P(A∩B)=0 y deshabilitar entrada."""
@@ -204,7 +202,6 @@ class LeyAdicionApp:
             raise ValueError(f"{nombre} debe ser un número entre 0 y 1.")
 
     def calcular(self):
-        # Leer y validar
         try:
             PA = self.leer_prob(self.entry_PA, "P(A)")
             PB = self.leer_prob(self.entry_PB, "P(B)")
@@ -213,7 +210,6 @@ class LeyAdicionApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Comprobaciones lógicas básicas
         if PAB > PA or PAB > PB:
             messagebox.showerror(
                 "Error lógico",
@@ -221,7 +217,7 @@ class LeyAdicionApp:
             )
             return
 
-        PU = PA + PB - PAB  # P(A ∪ B)
+        PU = PA + PB - PAB
 
         if PU < 0 or PU > 1 + 1e-8:
             messagebox.showerror(
@@ -231,14 +227,11 @@ class LeyAdicionApp:
             )
             return
 
-        # Redondear un poco
         PU = max(0, min(1, PU))
 
-        # Partes exclusivas e intersección
         solo_A = PA - PAB
         solo_B = PB - PAB
 
-        # Mostrar texto
         self.text_resultados.delete("1.0", tk.END)
         lineas = []
         lineas.append(f"P(A)      = {PA:.4f}")
@@ -262,7 +255,6 @@ class LeyAdicionApp:
 
         self.text_resultados.insert(tk.END, "\n".join(lineas))
 
-        # Dibujar gráfico de barras
         self.dibujar_barras(PA, PB, PAB, PU)
 
     def dibujar_barras(self, PA, PB, PAB, PU):
@@ -313,7 +305,6 @@ class LeyAdicionApp:
 
         self.entry_PA.insert(0, "0.3")
         self.entry_PB.insert(0, "0.4")
-        # PAB se pone en 0 por toggle_excluyentes
         self.calcular()
 
     def limpiar(self):
