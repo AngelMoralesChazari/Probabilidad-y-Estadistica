@@ -166,7 +166,7 @@ class LeyMultiplicacionApp:
 
         tk.Label(
             left_frame,
-            text="📝 Resultados y explicación:",
+            text="Resultados y explicación:",
             font=("Arial", 13, "bold"),
             bg="#ffffff",
             fg="#2c3e50"
@@ -186,7 +186,7 @@ class LeyMultiplicacionApp:
 
         tk.Label(
             right_frame,
-            text="📊 Visualización:",
+            text="Visualización:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -199,7 +199,7 @@ class LeyMultiplicacionApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Ley de multiplicación:\n"
+            "Ley de multiplicación:\n"
             "   - General:  P(A ∩ B) = P(B)·P(A|B) = P(A)·P(B|A).\n"
             "   - Si A y B son independientes: P(A ∩ B) = P(A)·P(B), "
             "y se cumple P(A|B) = P(A),  P(B|A) = P(B).\n"
