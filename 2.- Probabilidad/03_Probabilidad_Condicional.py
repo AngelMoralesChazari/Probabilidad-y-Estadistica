@@ -128,7 +128,7 @@ class ProbabilidadCondicionalApp:
 
         tk.Label(
             left_frame,
-            text="📝 Resultados y explicación:",
+            text="Resultados y explicación:",
             font=("Arial", 13, "bold"),
             bg="#ffffff",
             fg="#2c3e50"
@@ -148,7 +148,7 @@ class ProbabilidadCondicionalApp:
 
         tk.Label(
             right_frame,
-            text="📊 Visualización:",
+            text="Visualización:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -161,7 +161,7 @@ class ProbabilidadCondicionalApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Probabilidad condicional:\n"
+            "Probabilidad condicional:\n"
             "   P(A | B) = P(A ∩ B) / P(B), siempre que P(B) > 0.\n"
             "   Interpreta P(A | B) como la probabilidad de A restringida al caso en que B ha ocurrido.\n"
             "   Análogamente, P(B | A) = P(A ∩ B) / P(A), si P(A) > 0.\n"
