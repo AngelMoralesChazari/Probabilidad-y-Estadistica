@@ -35,7 +35,6 @@ class DistribucionUniformeApp:
         tk.Label(main, text=desc, font=("Arial", 10), bg="#f6f8fb", justify="left", wraplength=1000)\
             .pack(pady=(0, 12))
 
-        # --- Inputs ---
         input_frame = tk.Frame(main, bg="#ffffff", bd=1, relief="solid")
         input_frame.pack(fill="x", padx=6, pady=6)
 
@@ -49,12 +48,10 @@ class DistribucionUniformeApp:
         self.entry_b.grid(row=0, column=3, padx=6, pady=8)
         self.entry_b.insert(0, "1")
 
-        # Single x for P(X ≤ x)
         tk.Label(input_frame, text="x (P(X ≤ x)):", bg="#ffffff").grid(row=1, column=0, padx=8, pady=8, sticky="w")
         self.entry_x = tk.Entry(input_frame, width=12, font=("Arial", 11))
         self.entry_x.grid(row=1, column=1, padx=6, pady=8)
 
-        # Interval x1,x2 for P(x1 ≤ X ≤ x2)
         tk.Label(input_frame, text="x1 (intervalo):", bg="#ffffff").grid(row=1, column=2, padx=8, pady=8, sticky="w")
         self.entry_x1 = tk.Entry(input_frame, width=12, font=("Arial", 11))
         self.entry_x1.grid(row=1, column=3, padx=6, pady=8)
@@ -63,12 +60,10 @@ class DistribucionUniformeApp:
         self.entry_x2 = tk.Entry(input_frame, width=12, font=("Arial", 11))
         self.entry_x2.grid(row=1, column=5, padx=6, pady=8)
 
-        # Quantile
         tk.Label(input_frame, text="p (cuantil 0-1):", bg="#ffffff").grid(row=2, column=0, padx=8, pady=8, sticky="w")
         self.entry_p = tk.Entry(input_frame, width=12, font=("Arial", 11))
         self.entry_p.grid(row=2, column=1, padx=6, pady=8)
 
-        # Buttons
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=2, columnspan=4, padx=6, pady=8, sticky="w")
 
@@ -79,7 +74,6 @@ class DistribucionUniformeApp:
         tk.Button(btn_frame, text="Limpiar", bg="#c0392b", fg="white",
                   command=self.limpiar, font=("Arial", 10)).pack(side="left", padx=6)
 
-        # --- Results area ---
         results_frame = tk.Frame(main, bg="#f6f8fb")
         results_frame.pack(fill="both", expand=True, padx=6, pady=6)
 
@@ -93,7 +87,6 @@ class DistribucionUniformeApp:
         right = tk.Frame(results_frame, bg="#ffffff", bd=1, relief="solid")
         right.pack(side="right", fill="both", expand=True, padx=6, pady=6)
 
-        # Two plot frames: PDF arriba, CDF abajo
         tk.Label(right, text="Gráficos (PDF y CDF):", bg="#ffffff", font=("Arial", 12, "bold"))\
             .pack(anchor="w", padx=8, pady=6)
 
@@ -117,7 +110,6 @@ class DistribucionUniformeApp:
             w.destroy()
 
     def calcular_y_graficar(self):
-        # Leer y validar entradas
         try:
             a = float(self.entry_a.get().strip())
             b = float(self.entry_b.get().strip())
@@ -129,7 +121,6 @@ class DistribucionUniformeApp:
             messagebox.showerror("Entrada inválida", "Se requiere b > a (intervalo válido).")
             return
 
-        # leer opcionales
         x_val = None
         x1 = None
         x2 = None
@@ -141,9 +132,7 @@ class DistribucionUniformeApp:
                 x1 = float(self.entry_x1.get().strip())
             if self.entry_x2.get().strip() != "":
                 x2 = float(self.entry_x2.get().strip())
-            # si ambos x1 y x2 están, asegurar orden
             if x1 is not None and x2 is not None and x2 < x1:
-                # invierte automáticamente (facilita la entrada del alumno)
                 x1, x2 = x2, x1
             if self.entry_p.get().strip() != "":
                 p = float(self.entry_p.get().strip())
@@ -153,7 +142,6 @@ class DistribucionUniformeApp:
             messagebox.showerror("Entrada inválida", str(e))
             return
 
-        # Parámetros teóricos
         mean = 0.5 * (a + b)
         var = ((b - a) ** 2) / 12.0
         sd = var ** 0.5
