@@ -380,7 +380,6 @@ class DistribucionesDiscretasApp:
             command=self.limpiar_poisson
         ).pack(side="left", padx=5)
 
-        # Resultados
         results_frame = tk.Frame(frame, bg="#f5fff5")
         results_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -420,7 +419,6 @@ class DistribucionesDiscretasApp:
 
         self.tree_poisson.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -476,7 +474,6 @@ class DistribucionesDiscretasApp:
 
         prob_k = poisson_pmf(lam, k)
         
-        # Calcular hasta k2 o un límite razonable
         max_k = max(k2, int(lam + 5 * lam ** 0.5)) + 10
         prob_acum_k2 = sum(poisson_pmf(lam, i) for i in range(k2 + 1))
 
@@ -484,7 +481,6 @@ class DistribucionesDiscretasApp:
         varianza = lam
         desv = lam ** 0.5
 
-        # Texto
         self.text_poisson.delete("1.0", tk.END)
         txt = f"Distribución: X ~ Poisson(λ={lam:.4f})\n\n"
         txt += f"Media E[X] = λ = {media:.4f}\n"
@@ -496,7 +492,6 @@ class DistribucionesDiscretasApp:
         txt += f"            = {prob_acum_k2:.6f}\n"
         self.text_poisson.insert(tk.END, txt)
 
-        # Tabla (hasta un límite razonable)
         self.tree_poisson.delete(*self.tree_poisson.get_children())
         acum = 0.0
         limite_tabla = min(max_k, 30)
@@ -505,7 +500,6 @@ class DistribucionesDiscretasApp:
             acum += pi
             self.tree_poisson.insert("", "end", values=(i, f"{pi:.6f}", f"{acum:.6f}"))
 
-        # Gráfico
         self.dibujar_grafico_poisson(lam, max_k)
 
     def dibujar_grafico_poisson(self, lam, max_k):
@@ -531,7 +525,6 @@ class DistribucionesDiscretasApp:
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ===================== GEOMÉTRICA =====================
 
     def crear_tab_geometrica(self):
         frame = self.tab_geometrica
@@ -553,7 +546,6 @@ class DistribucionesDiscretasApp:
             wraplength=1000
         ).pack(pady=(0, 10))
 
-        # Entradas
         input_frame = tk.Frame(frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=10, pady=5)
 
@@ -590,7 +582,6 @@ class DistribucionesDiscretasApp:
         self.entry_k2_geom.grid(row=1, column=1, padx=5, pady=8)
         self.entry_k2_geom.insert(0, "5")
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=2, column=0, columnspan=4, pady=10)
 
@@ -624,7 +615,6 @@ class DistribucionesDiscretasApp:
             command=self.limpiar_geometrica
         ).pack(side="left", padx=5)
 
-        # Resultados
         results_frame = tk.Frame(frame, bg="#f5f5ff")
         results_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -664,7 +654,6 @@ class DistribucionesDiscretasApp:
 
         self.tree_geom.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -725,7 +714,6 @@ class DistribucionesDiscretasApp:
         varianza = (1 - p) / (p ** 2)
         desv = varianza ** 0.5
 
-        # Texto
         self.text_geom.delete("1.0", tk.END)
         txt = f"Distribución: X ~ Geométrica(p={p:.4f})\n\n"
         txt += f"Media E[X] = 1/p = {media:.4f}\n"
@@ -737,7 +725,6 @@ class DistribucionesDiscretasApp:
         txt += f"            = {prob_acum_k2:.6f}\n"
         self.text_geom.insert(tk.END, txt)
 
-        # Tabla
         self.tree_geom.delete(*self.tree_geom.get_children())
         acum = 0.0
         limite_tabla = max(k2, int(media + 3 * desv)) + 5
@@ -747,7 +734,6 @@ class DistribucionesDiscretasApp:
             acum += pi
             self.tree_geom.insert("", "end", values=(i, f"{pi:.6f}", f"{acum:.6f}"))
 
-        # Gráfico
         self.dibujar_grafico_geometrica(p, limite_tabla)
 
     def dibujar_grafico_geometrica(self, p, max_k):
