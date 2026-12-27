@@ -343,21 +343,21 @@ class AplicacionPoisson:
             condiciones_ok = True
             
             if n >= 30:
-                resultado += f"  ✅ n = {n} ≥ 30\n"
+                resultado += f"n = {n} ≥ 30\n"
             else:
-                resultado += f"  ⚠️  n = {n} < 30 (ideal: n ≥ 30)\n"
+                resultado += f"n = {n} < 30 (ideal: n ≥ 30)\n"
                 condiciones_ok = False
                 
             if p <= 0.1:
-                resultado += f"  ✅ p = {p:.4f} ≤ 0.1\n"
+                resultado += f"p = {p:.4f} ≤ 0.1\n"
             else:
-                resultado += f"  ⚠️  p = {p:.4f} > 0.1 (ideal: p ≤ 0.1)\n"
+                resultado += f"p = {p:.4f} > 0.1 (ideal: p ≤ 0.1)\n"
                 condiciones_ok = False
                 
             if lambda_aprox <= 20:
-                resultado += f"  ✅ λ = {lambda_aprox:.4f} ≤ 20\n"
+                resultado += f"λ = {lambda_aprox:.4f} ≤ 20\n"
             else:
-                resultado += f"  ⚠️  λ = {lambda_aprox:.4f} > 20 (considerar normal)\n"
+                resultado += f"λ = {lambda_aprox:.4f} > 20 (considerar normal)\n"
             
             # Cálculos
             prob_poisson = poisson.pmf(k, lambda_aprox)
@@ -377,12 +377,12 @@ class AplicacionPoisson:
                 else:
                     resultado += "Error relativo: N/A"
             except:
-                resultado += "\n⚠️ No se pudo calcular binomial exacta (n muy grande)"
+                resultado += "\n No se pudo calcular binomial exacta (n muy grande)"
             
             if condiciones_ok and lambda_aprox <= 20:
-                resultado += f"\n\n✅ Condiciones adecuadas para aproximación Poisson"
+                resultado += f"\n\n Condiciones adecuadas para aproximación Poisson"
             else:
-                resultado += f"\n\n⚠️  Condiciones no ideales para aproximación Poisson"
+                resultado += f"\n\n Condiciones no ideales para aproximación Poisson"
             
             self.mostrar_resultados(resultado)
             self.actualizar_grafica()
