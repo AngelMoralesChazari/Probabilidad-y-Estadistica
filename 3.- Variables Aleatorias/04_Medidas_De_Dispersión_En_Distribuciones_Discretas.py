@@ -34,7 +34,6 @@ class MedidasDispersionDiscretasApp:
             wraplength=1050
         ).pack(pady=(0, 10))
 
-        # Panel superior: entradas y botones
         top_frame = tk.Frame(main_frame, bg="#f0f0f0")
         top_frame.pack(fill="x", padx=10, pady=5)
 
@@ -47,7 +46,7 @@ class MedidasDispersionDiscretasApp:
 
         self.entry_x_vals = tk.Entry(top_frame, font=("Arial", 11), width=40)
         self.entry_x_vals.grid(row=0, column=1, padx=5, pady=5)
-        self.entry_x_vals.insert(0, "0,1,2,3")  # ejemplo
+        self.entry_x_vals.insert(0, "0,1,2,3")
 
         tk.Label(
             top_frame,
@@ -58,9 +57,8 @@ class MedidasDispersionDiscretasApp:
 
         self.entry_probs = tk.Entry(top_frame, font=("Arial", 11), width=40)
         self.entry_probs.grid(row=1, column=1, padx=5, pady=5)
-        self.entry_probs.insert(0, "0.1,0.3,0.4,0.2")  # ejemplo
+        self.entry_probs.insert(0, "0.1,0.3,0.4,0.2")
 
-        # Botones
         btn_frame = tk.Frame(top_frame, bg="#f0f0f0")
         btn_frame.grid(row=0, column=2, rowspan=2, padx=10, pady=5)
 
@@ -104,11 +102,9 @@ class MedidasDispersionDiscretasApp:
             command=self.limpiar
         ).pack(pady=3, fill="x")
 
-        # Panel medio: tabla + resultados + gráfico
         middle_frame = tk.Frame(main_frame, bg="#f0f0f0")
         middle_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
-        # Izquierda: tabla
         left_frame = tk.Frame(middle_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -139,7 +135,6 @@ class MedidasDispersionDiscretasApp:
 
         self.tree.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Resultados numéricos
         tk.Label(
             left_frame,
             text="Medidas de dispersión:",
@@ -150,7 +145,6 @@ class MedidasDispersionDiscretasApp:
         self.text_resultados = tk.Text(left_frame, height=10, font=("Courier", 10), wrap="word")
         self.text_resultados.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Derecha: gráfico
         right_frame = tk.Frame(middle_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -164,7 +158,6 @@ class MedidasDispersionDiscretasApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Panel inferior: explicación breve
         bottom_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         bottom_frame.pack(fill="x", padx=10, pady=(5, 0))
 
@@ -187,7 +180,6 @@ class MedidasDispersionDiscretasApp:
             wraplength=1050
         ).pack(fill="x", padx=10, pady=8)
 
-    # ===================== LÓGICA =====================
 
     def ejemplo_1(self):
         """Distribución más compacta."""
@@ -214,7 +206,6 @@ class MedidasDispersionDiscretasApp:
             w.destroy()
 
     def calcular(self):
-        # Leer y validar datos
         try:
             x_text = self.entry_x_vals.get().strip()
             p_text = self.entry_probs.get().strip()
@@ -238,13 +229,11 @@ class MedidasDispersionDiscretasApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Normalizar (opcional) o solo advertir
         aviso = ""
         if abs(suma_p - 1) > 1e-6:
             p_vals = [p / suma_p for p in p_vals]
             aviso = f"Advertencia: las probabilidades sumaban {suma_p:.4f}. Se han reescalado para que sumen 1.\n\n"
 
-        # Ordenar por x
         pares = sorted(zip(x_vals, p_vals), key=lambda t: t[0])
         x_vals = [t[0] for t in pares]
         p_vals = [t[1] for t in pares]
