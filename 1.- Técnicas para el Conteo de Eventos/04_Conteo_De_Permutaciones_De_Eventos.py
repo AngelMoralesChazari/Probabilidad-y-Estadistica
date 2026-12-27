@@ -18,7 +18,6 @@ class PermutacionesRepeticionApp:
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         title_label = tk.Label(
             main_frame,
             text="Permutaciones de Eventos con Repetición",
@@ -37,7 +36,6 @@ class PermutacionesRepeticionApp:
         )
         desc_label.pack(pady=(0, 10))
 
-        # ---- Entrada: palabra ----
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
@@ -85,11 +83,9 @@ class PermutacionesRepeticionApp:
         )
         btn_limpiar.pack(side="left", padx=10)
 
-        # ---- Resultados: izquierda (texto/tabla) y derecha (gráfica) ----
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -102,7 +98,6 @@ class PermutacionesRepeticionApp:
         )
         self.label_resultado.pack(pady=(10, 5))
 
-        # Cálculo paso a paso
         tk.Label(
             left_frame,
             text="Cálculo paso a paso:",
@@ -118,7 +113,6 @@ class PermutacionesRepeticionApp:
         )
         self.text_pasos.pack(fill="x", padx=10, pady=5)
 
-        # Tabla de frecuencias
         tk.Label(
             left_frame,
             text="Frecuencia de cada símbolo:",
@@ -146,7 +140,6 @@ class PermutacionesRepeticionApp:
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar_table.pack(side="right", fill="y")
 
-        # Derecha - gráfica
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -160,7 +153,6 @@ class PermutacionesRepeticionApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---- Info teórica abajo ----
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -181,8 +173,8 @@ class PermutacionesRepeticionApp:
             bg="#e8f4f8",
             fg="#34495e",
             justify="left",
-            anchor="w",       # alinea el texto a la izquierda dentro del label
-            wraplength=850    # ancho máximo en píxeles para hacer saltos de línea
+            anchor="w",
+            wraplength=850
         )
         info_label.pack(fill="x", padx=10, pady=8)
 
