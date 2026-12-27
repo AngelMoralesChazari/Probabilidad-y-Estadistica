@@ -181,7 +181,6 @@ class Venn2App:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Info teórica abajo 
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -220,7 +219,6 @@ class Venn2App:
         self.calcular()
 
     def calcular(self):
-        # Leer valores
         try:
             A = int(self.entry_A.get())
             B = int(self.entry_B.get())
@@ -233,7 +231,6 @@ class Venn2App:
                 messagebox.showerror("Error", "|A ∩ B| no puede ser mayor que |A| ni que |B|.")
                 return
 
-            # Universo puede ser vacío 
             U_texto = self.entry_U.get().strip()
             U = None
             if U_texto:
@@ -245,7 +242,6 @@ class Venn2App:
             messagebox.showerror("Error", "Verifica que todos los valores sean enteros válidos.")
             return
 
-        # Cálculo de regiones
         solo_A = A - AB
         solo_B = B - AB
 
@@ -260,7 +256,6 @@ class Venn2App:
                 return
             fuera = U - usados
 
-        # Llenar tabla
         self.tree.delete(*self.tree.get_children())
         self.tree.insert("", "end", values=("Solo A", "Elementos solo en A", solo_A))
         self.tree.insert("", "end", values=("Solo B", "Elementos solo en B", solo_B))
@@ -268,7 +263,6 @@ class Venn2App:
         if fuera is not None:
             self.tree.insert("", "end", values=("Fuera", "Elementos en U, pero no en A ni B", fuera))
 
-        # Explicación
         self.text_explicacion.delete("1.0", tk.END)
         explic = []
         explic.append(f"|A| = {A}, |B| = {B}, |A ∩ B| = {AB}")
@@ -287,11 +281,9 @@ class Venn2App:
 
         self.text_explicacion.insert(tk.END, "\n".join(explic))
 
-        # Dibujar diagrama
         self.dibujar_venn(solo_A, solo_B, AB, fuera)
 
     def dibujar_venn(self, solo_A, solo_B, AB, fuera):
-        # Limpiar canvas anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
 
@@ -300,11 +292,9 @@ class Venn2App:
         ax.set_aspect("equal")
         ax.axis("off")
 
-        # Ajustar límites para que quepan bien los círculos
         ax.set_xlim(-3, 3)
         ax.set_ylim(-2, 2)
 
-        # Fondo (universo)
         rect = Rectangle((-2.8, -1.8), 5.6, 3.6,
                          linewidth=1.5, edgecolor="#34495e", facecolor="#ecf0f1")
         ax.add_patch(rect)
@@ -313,20 +303,17 @@ class Venn2App:
             ax.text(-2.7, 1.6, f"U (fuera: {fuera})",
                     fontsize=9, ha="left", va="center")
 
-        # Círculos A y B 
         radio = 1.0
         circle_A = Circle((-0.9, 0), radio, color="#3498db", alpha=0.5)
         circle_B = Circle((0.9, 0), radio, color="#e74c3c", alpha=0.5)
         ax.add_patch(circle_A)
         ax.add_patch(circle_B)
 
-        # Etiquetas A y B
         ax.text(-0.9, 1.25, "A", fontsize=12, ha="center",
                 va="center", color="#2c3e50")
         ax.text(0.9, 1.25, "B", fontsize=12, ha="center",
                 va="center", color="#2c3e50")
 
-        # Números en las regiones
         ax.text(-1.4, 0, str(solo_A), fontsize=13,
                 ha="center", va="center")
         ax.text(1.4, 0, str(solo_B), fontsize=13,
