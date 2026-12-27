@@ -8,7 +8,7 @@ from matplotlib.patches import Circle, Rectangle
 class Venn2App:
     def __init__(self, root):
         self.root = root
-        self.root.title("🔵 Diagramas de Venn - 2 Conjuntos")
+        self.root.title("Diagramas de Venn - 2 Conjuntos")
         self.root.geometry("950x650")
         self.root.configure(bg="#f0f0f0")
 
@@ -21,7 +21,7 @@ class Venn2App:
         # Título
         title_label = tk.Label(
             main_frame,
-            text="🔵 Diagrama de Venn con 2 conjuntos (A y B)",
+            text="Diagrama de Venn con 2 conjuntos (A y B)",
             font=("Arial", 20, "bold"),
             bg="#f0f0f0",
             fg="#2c3e50"
@@ -166,7 +166,7 @@ class Venn2App:
         # Texto explicativo
         tk.Label(
             left_frame,
-            text="📝 Explicación:",
+            text="Explicación:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(5, 0))
@@ -185,7 +185,7 @@ class Venn2App:
 
         tk.Label(
             right_frame,
-            text="📊 Diagrama de Venn (A y B):",
+            text="Diagrama de Venn (A y B):",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -198,7 +198,7 @@ class Venn2App:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Diagrama de Venn con 2 conjuntos:\n"
+            "Diagrama de Venn con 2 conjuntos:\n"
             "Un elemento puede estar solo en A, solo en B, en ambos (A ∩ B) o en ninguno.\n"
             "Regiones:\n"
             "  - Solo A    = |A| - |A ∩ B|\n"
