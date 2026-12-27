@@ -147,7 +147,6 @@ class ProbabilidadCondicionalApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---------- Info teórica ----------
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -170,7 +169,6 @@ class ProbabilidadCondicionalApp:
             wraplength=850
         ).pack(fill="x", padx=10, pady=8)
 
-    # ---------- Lógica ----------
 
     def leer_prob(self, entry, nombre):
         try:
@@ -182,7 +180,6 @@ class ProbabilidadCondicionalApp:
             raise ValueError(f"{nombre} debe ser un número entre 0 y 1.")
 
     def calcular(self):
-        # Leer y validar
         try:
             PA = self.leer_prob(self.entry_PA, "P(A)")
             PB = self.leer_prob(self.entry_PB, "P(B)")
@@ -191,7 +188,6 @@ class ProbabilidadCondicionalApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Comprobaciones lógicas
         if PAB > PA or PAB > PB:
             messagebox.showerror(
                 "Error lógico",
@@ -206,7 +202,6 @@ class ProbabilidadCondicionalApp:
             )
             return
 
-        # Condicionales
         PA_dado_B = None
         PB_dado_A = None
 
@@ -215,10 +210,8 @@ class ProbabilidadCondicionalApp:
         if PA > 0:
             PB_dado_A = PAB / PA
 
-        # Independencia
         independiente = abs(PAB - PA * PB) < 1e-6
 
-        # Mostrar texto
         self.text_resultados.delete("1.0", tk.END)
         lineas = []
         lineas.append(f"P(A)      = {PA:.4f}")
@@ -250,7 +243,6 @@ class ProbabilidadCondicionalApp:
 
         self.text_resultados.insert(tk.END, "\n".join(lineas))
 
-        # Dibujar barras
         self.dibujar_barras(PA, PB, PAB, PA_dado_B, PB_dado_A)
 
     def dibujar_barras(self, PA, PB, PAB, PA_dado_B, PB_dado_A):
@@ -286,7 +278,6 @@ class ProbabilidadCondicionalApp:
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ---------- Ejemplos y limpiar ----------
 
     def ejemplo1(self):
         """
