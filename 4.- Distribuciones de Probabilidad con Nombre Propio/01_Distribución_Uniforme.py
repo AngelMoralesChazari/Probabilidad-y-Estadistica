@@ -146,7 +146,6 @@ class DistribucionUniformeApp:
         var = ((b - a) ** 2) / 12.0
         sd = var ** 0.5
 
-        # Probabilidades
         def cdf(u):
             if u < a:
                 return 0.0
@@ -165,14 +164,11 @@ class DistribucionUniformeApp:
             prob_x = cdf(x_val)
 
         if x1 is not None and x2 is not None:
-            # P(x1 <= X <= x2) = F(x2) - F(x1-) but para continua es F(x2) - F(x1)
             prob_interval = max(0.0, cdf(x2) - cdf(x1))
 
         if p is not None:
-            # cuantile (inversa de CDF): q(p) = a + p*(b-a)
             cuantile = a + p * (b - a)
 
-        # Mostrar resultados
         self.text_results.delete("1.0", tk.END)
         txt = f"Parámetros: a = {a}, b = {b}\n"
         txt += f"Media E[X] = (a + b) / 2 = {mean:.6f}\n"
@@ -194,16 +190,14 @@ class DistribucionUniformeApp:
 
         self.text_results.insert(tk.END, txt)
 
-        # Dibujar gráficos (PDF y CDF) y sombrear área si corresponde
         for w in self.canvas_frame.winfo_children():
             w.destroy()
 
         fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.5, 6), constrained_layout=True)
-        xs = np.linspace(a - (b - a) * 0.2, b + (b - a) * 0.2, 800)  # algo de margen
+        xs = np.linspace(a - (b - a) * 0.2, b + (b - a) * 0.2, 800)
         ys_pdf = np.array([pdf(x) for x in xs])
         ys_cdf = np.array([cdf(x) for x in xs])
 
-        # PDF
         ax1.plot(xs, ys_pdf, color="#2c7fb8", lw=2)
         ax1.fill_between(xs, ys_pdf, color="#9fd3ff", alpha=0.6)
         ax1.set_title("PDF de U(a, b)")
@@ -211,14 +205,12 @@ class DistribucionUniformeApp:
         ax1.set_xlim(xs[0], xs[-1])
         ax1.grid(axis="y", linestyle="--", alpha=0.4)
 
-        # Shade interval area on PDF if provided
         if x1 is not None and x2 is not None:
             xs_shade = np.linspace(x1, x2, 200)
             ys_shade = np.array([pdf(x) for x in xs_shade])
             ax1.fill_between(xs_shade, ys_shade, color="#ffbf80", alpha=0.7, label=f"P({x1}≤X≤{x2})")
             ax1.legend()
 
-        # CDF
         ax2.plot(xs, ys_cdf, color="#2ca02c", lw=2)
         ax2.set_title("CDF de U(a, b)")
         ax2.set_ylabel("F(x)")
@@ -226,17 +218,14 @@ class DistribucionUniformeApp:
         ax2.set_xlim(xs[0], xs[-1])
         ax2.grid(axis="y", linestyle="--", alpha=0.4)
 
-        # Mark x (for P(X ≤ x))
         if x_val is not None:
             ax2.axvline(x_val, color="#c44e52", linestyle="--", lw=1.8, label=f"F({x_val})={prob_x:.3f}")
             ax2.scatter([x_val], [prob_x], color="#c44e52")
             ax2.legend()
 
-        # Mark quantile on both plots
         if cuantile is not None:
             ax1.axvline(cuantile, color="#6a4a9a", linestyle=":", lw=1.8, label=f"q({p})={cuantil:.3f}" if False else f"q={cuantile:.3f}")
             ax2.axvline(cuantile, color="#6a4a9a", linestyle=":", lw=1.8)
-            # annotate on CDF
             Fq = cdf(cuantile)
             ax2.scatter([cuantile], [Fq], color="#6a4a9a")
             ax2.annotate(f"q={cuantile:.3f}", xy=(cuantile, Fq), xytext=(8, -18), textcoords="offset points",
