@@ -234,29 +234,23 @@ class MedidasTendenciaCentralDiscretasApp:
         x_vals = [t[0] for t in pares]
         p_vals = [t[1] for t in pares]
 
-        # Media
         media = sum(x * p for x, p in zip(x_vals, p_vals))
 
-        # Distribución acumulada
         acum = []
         total = 0.0
         for p in p_vals:
             total += p
             acum.append(total)
 
-        # Mediana (para VA discreta)
-        # Buscamos el primer x tal que F(x) >= 0.5
         mediana = None
         for x, F in zip(x_vals, acum):
-            if F >= 0.5 - 1e-8:  # tolerancia numérica
+            if F >= 0.5 - 1e-8:
                 mediana = x
                 break
 
-        # Moda(s): los x con probabilidad máxima
         max_p = max(p_vals)
         modas = [x for x, p in zip(x_vals, p_vals) if abs(p - max_p) < 1e-12]
 
-        # Llenar tabla
         self.tree.delete(*self.tree.get_children())
         for x, p, F in zip(x_vals, p_vals, acum):
             self.tree.insert(
@@ -264,7 +258,6 @@ class MedidasTendenciaCentralDiscretasApp:
                 values=(f"{x:.3f}", f"{p:.4f}", f"{F:.4f}")
             )
 
-        # Mostrar resultados
         self.text_resultados.delete("1.0", tk.END)
         txt = ""
         if aviso:
@@ -281,7 +274,6 @@ class MedidasTendenciaCentralDiscretasApp:
         txt += "   Modas: " + ", ".join(f"{m:.3f}" for m in modas) + "\n"
         self.text_resultados.insert(tk.END, txt)
 
-        # Gráfico
         self.dibujar_grafico(x_vals, p_vals, media, mediana, modas)
 
     def dibujar_grafico(self, x_vals, p_vals, media, mediana, modas):
@@ -291,16 +283,12 @@ class MedidasTendenciaCentralDiscretasApp:
         fig, ax = plt.subplots(figsize=(5.5, 4))
         fig.patch.set_facecolor("#ffffff")
 
-        # Barras
         ax.bar(x_vals, p_vals, color="#3498db", width=0.6, label="P(X=x)")
 
-        # Línea vertical para la media
         ax.axvline(media, color="#e74c3c", linestyle="--", linewidth=2, label=f"Media ≈ {media:.2f}")
 
-        # Línea vertical para la mediana
         ax.axvline(mediana, color="#2ecc71", linestyle="-.", linewidth=2, label=f"Mediana ≈ {mediana:.2f}")
 
-        # Resaltar modas
         for m in modas:
             ax.annotate(
                 "Moda",
