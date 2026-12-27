@@ -141,7 +141,7 @@ class LeyAdicionApp:
 
         tk.Label(
             left_frame,
-            text="📝 Resultados:",
+            text="Resultados:",
             font=("Arial", 13, "bold"),
             bg="#ffffff",
             fg="#2c3e50"
@@ -161,7 +161,7 @@ class LeyAdicionApp:
 
         tk.Label(
             right_frame,
-            text="📊 Visualización de probabilidades:",
+            text="Visualización de probabilidades:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -174,7 +174,7 @@ class LeyAdicionApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Ley de adición:\n"
+            "Ley de adición:\n"
             "   - Caso general:   P(A ∪ B) = P(A) + P(B) − P(A ∩ B)\n"
             "   - Si A y B son mutuamente excluyentes (no se solapan): P(A ∩ B) = 0,\n"
             "     entonces P(A ∪ B) = P(A) + P(B).\n"
