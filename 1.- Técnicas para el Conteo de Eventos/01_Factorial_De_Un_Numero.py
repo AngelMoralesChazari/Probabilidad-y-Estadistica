@@ -11,20 +11,16 @@ class FactorialApp:
         self.root.geometry("900x700")
         self.root.configure(bg='#f0f0f0')
         
-        # Estilo
         style = ttk.Style()
         style.theme_use('clam')
         
-        # Frame principal
         main_frame = tk.Frame(root, bg='#f0f0f0')
         main_frame.pack(padx=20, pady=20, fill='both', expand=True)
         
-        # Título
         title_label = tk.Label(main_frame, text="Calculadora de Factorial", 
                                font=('Arial', 20, 'bold'), bg='#f0f0f0', fg='#2c3e50')
         title_label.pack(pady=10)
         
-        # Frame de entrada
         input_frame = tk.Frame(main_frame, bg='#ffffff', relief='raised', bd=2)
         input_frame.pack(pady=10, padx=10, fill='x')
         
@@ -49,25 +45,20 @@ class FactorialApp:
                                cursor='hand2', padx=20)
         btn_limpiar.pack(side='left', padx=5, pady=10)
         
-        # Frame de resultados
         results_frame = tk.Frame(main_frame, bg='#ffffff', relief='raised', bd=2)
         results_frame.pack(pady=10, padx=10, fill='both', expand=True)
         
-        # Resultado principal
         self.label_resultado = tk.Label(results_frame, text="", 
                                        font=('Arial', 16, 'bold'), 
                                        bg='#ffffff', fg='#27ae60')
         self.label_resultado.pack(pady=10)
         
-        # Frame para tabla y gráfica
         content_frame = tk.Frame(results_frame, bg='#ffffff')
         content_frame.pack(fill='both', expand=True, padx=10, pady=10)
         
-        # Frame izquierdo - Tabla y proceso
         left_frame = tk.Frame(content_frame, bg='#ffffff')
         left_frame.pack(side='left', fill='both', expand=True, padx=5)
         
-        # Proceso paso a paso
         tk.Label(left_frame, text="Proceso de Cálculo:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(anchor='w', pady=5)
         
@@ -78,11 +69,9 @@ class FactorialApp:
         scrollbar_proceso = tk.Scrollbar(left_frame, command=self.text_proceso.yview)
         self.text_proceso.config(yscrollcommand=scrollbar_proceso.set)
         
-        # Tabla de valores
         tk.Label(left_frame, text="Tabla de Factoriales:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(anchor='w', pady=(10,5))
         
-        # Tabla con scrollbar
         table_frame = tk.Frame(left_frame)
         table_frame.pack(fill='both', expand=True)
         
@@ -100,7 +89,6 @@ class FactorialApp:
         self.tree.pack(side='left', fill='both', expand=True)
         scrollbar_table.pack(side='right', fill='y')
         
-        # Frame derecho - Gráfica
         right_frame = tk.Frame(content_frame, bg='#ffffff')
         right_frame.pack(side='right', fill='both', expand=True, padx=5)
         
