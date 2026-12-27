@@ -154,7 +154,6 @@ class ProbabilidadBasicaApp:
         )
         self.text_explicacion.pack(fill="both", expand=True, padx=10, pady=5)
 
-        # Derecha: gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -168,7 +167,6 @@ class ProbabilidadBasicaApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---- Info teórica ----
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -230,20 +228,16 @@ class ProbabilidadBasicaApp:
             )
             return
 
-        # Calcular probabilidad
         prob_decimal = favorables / posibles
         prob_porcentaje = prob_decimal * 100
 
-        # Simplificar fracción
         divisor = gcd(favorables, posibles)
         frac_num = favorables // divisor
         frac_den = posibles // divisor
 
-        # Complemento
         no_favorables = posibles - favorables
         prob_complemento = no_favorables / posibles
 
-        # Llenar tabla
         self.tree.delete(*self.tree.get_children())
         self.tree.insert("", "end", values=("Casos posibles", posibles))
         self.tree.insert("", "end", values=("Casos favorables", favorables))
@@ -251,7 +245,6 @@ class ProbabilidadBasicaApp:
         self.tree.insert("", "end", values=("P(A) en porcentaje", f"{prob_porcentaje:.2f}%"))
         self.tree.insert("", "end", values=("P(A') - Complemento", f"{prob_complemento:.6f}"))
 
-        # Explicación
         self.text_explicacion.delete("1.0", tk.END)
         explic = []
         explic.append(f"Espacio muestral: {posibles} casos posibles")
@@ -268,11 +261,9 @@ class ProbabilidadBasicaApp:
 
         self.text_explicacion.insert(tk.END, "\n".join(explic))
 
-        # Dibujar gráfico
         self.dibujar_grafico(favorables, no_favorables, prob_porcentaje)
 
     def dibujar_grafico(self, favorables, no_favorables, prob_porcentaje):
-        # Limpiar canvas anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
 
