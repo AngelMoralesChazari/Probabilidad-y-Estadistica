@@ -26,7 +26,6 @@ class VariablesAleatoriasInteractivoApp:
             fg="#2c3e50"
         ).pack(pady=5)
 
-        # Notebook con 2 pestañas: Discreta y Continua
         self.notebook = ttk.Notebook(main_frame)
         self.notebook.pack(fill="both", expand=True, pady=10)
 
@@ -39,12 +38,10 @@ class VariablesAleatoriasInteractivoApp:
         self.crear_tab_discreta()
         self.crear_tab_continua()
 
-    # ===================== 
 
     def crear_tab_discreta(self):
         frame = self.tab_discreta
 
-        # Título
         tk.Label(
             frame,
             text="Variable Aleatoria Discreta",
@@ -61,11 +58,9 @@ class VariablesAleatoriasInteractivoApp:
             fg="#34495e"
         ).pack(pady=(0, 10))
 
-        # Panel superior: entradas y botones
         top_frame = tk.Frame(frame, bg="#f6f6ff")
         top_frame.pack(fill="x", padx=10, pady=5)
 
-        # Entradas
         tk.Label(
             top_frame,
             text="Valores de X (separados por comas):",
@@ -75,7 +70,7 @@ class VariablesAleatoriasInteractivoApp:
 
         self.entry_x_vals = tk.Entry(top_frame, font=("Arial", 11), width=40)
         self.entry_x_vals.grid(row=0, column=1, padx=5, pady=5)
-        self.entry_x_vals.insert(0, "0,1,2,3")  # ejemplo por defecto
+        self.entry_x_vals.insert(0, "0,1,2,3")
 
         tk.Label(
             top_frame,
@@ -86,9 +81,8 @@ class VariablesAleatoriasInteractivoApp:
 
         self.entry_probs = tk.Entry(top_frame, font=("Arial", 11), width=40)
         self.entry_probs.grid(row=1, column=1, padx=5, pady=5)
-        self.entry_probs.insert(0, "0.125,0.375,0.375,0.125")  # ejemplo
+        self.entry_probs.insert(0, "0.125,0.375,0.375,0.125")
 
-        # Botones
         btn_frame = tk.Frame(top_frame, bg="#f6f6ff")
         btn_frame.grid(row=0, column=2, rowspan=2, padx=10, pady=5)
 
@@ -122,7 +116,6 @@ class VariablesAleatoriasInteractivoApp:
             command=self.limpiar_discreta
         ).pack(pady=3, fill="x")
 
-        # Panel medio: resultados numéricos
         middle_frame = tk.Frame(frame, bg="#f6f6ff")
         middle_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -136,7 +129,6 @@ class VariablesAleatoriasInteractivoApp:
             bg="#ffffff"
         ).pack(pady=5)
 
-        # Treeview para tabla
         self.tree_discreta = ttk.Treeview(
             left_frame,
             columns=("x", "p", "x*p", "(x-μ)^2*p"),
@@ -154,7 +146,6 @@ class VariablesAleatoriasInteractivoApp:
 
         self.tree_discreta.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Texto para resumen (media, varianza)
         self.text_resumen_discreta = tk.Text(
             left_frame,
             height=6,
@@ -163,7 +154,6 @@ class VariablesAleatoriasInteractivoApp:
         )
         self.text_resumen_discreta.pack(fill="x", padx=5, pady=5)
 
-        # Panel derecho: gráfico
         right_frame = tk.Frame(middle_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -193,7 +183,6 @@ class VariablesAleatoriasInteractivoApp:
             w.destroy()
 
     def calcular_discreta(self):
-        # Leer datos
         try:
             x_text = self.entry_x_vals.get().strip()
             p_text = self.entry_probs.get().strip()
@@ -217,12 +206,10 @@ class VariablesAleatoriasInteractivoApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Avisar si las probabilidades no suman 1 (pero seguir)
         aviso = ""
         if abs(suma_p - 1) > 1e-6:
             aviso = f"Advertencia: La suma de las probabilidades es {suma_p:.4f} (no es exactamente 1).\n"
 
-        # Calcular media y varianza
         media = sum(x * p for x, p in zip(x_vals, p_vals))
         varianza = sum((x - media) ** 2 * p for x, p in zip(x_vals, p_vals))
 
