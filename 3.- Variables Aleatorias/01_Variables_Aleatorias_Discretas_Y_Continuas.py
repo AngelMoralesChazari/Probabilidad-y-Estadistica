@@ -213,7 +213,6 @@ class VariablesAleatoriasInteractivoApp:
         media = sum(x * p for x, p in zip(x_vals, p_vals))
         varianza = sum((x - media) ** 2 * p for x, p in zip(x_vals, p_vals))
 
-        # Llenar tabla
         self.tree_discreta.delete(*self.tree_discreta.get_children())
         for x, p in zip(x_vals, p_vals):
             self.tree_discreta.insert(
@@ -221,7 +220,6 @@ class VariablesAleatoriasInteractivoApp:
                 values=(f"{x:.3f}", f"{p:.4f}", f"{x*p:.4f}", "")
             )
 
-        # Segunda pasada para completar (x-μ)^2 p(x)
         children = self.tree_discreta.get_children()
         for idx, (x, p) in enumerate(zip(x_vals, p_vals)):
             valor = (x - media) ** 2 * p
@@ -229,7 +227,6 @@ class VariablesAleatoriasInteractivoApp:
             vals[3] = f"{valor:.4f}"
             self.tree_discreta.item(children[idx], values=vals)
 
-        # Texto de resumen
         self.text_resumen_discreta.delete("1.0", tk.END)
         txt = ""
         if aviso:
@@ -241,7 +238,6 @@ class VariablesAleatoriasInteractivoApp:
         txt += f"          = {varianza:.4f}\n"
         self.text_resumen_discreta.insert(tk.END, txt)
 
-        # Gráfico
         self.dibujar_grafico_discreta(x_vals, p_vals)
 
     def dibujar_grafico_discreta(self, x_vals, p_vals):
@@ -267,12 +263,10 @@ class VariablesAleatoriasInteractivoApp:
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ===================== TAB CONTINUA (UNIFORME) =====================
 
     def crear_tab_continua(self):
         frame = self.tab_continua
 
-        # Título
         tk.Label(
             frame,
             text="Variable Aleatoria Continua (Uniforme en [a,b])",
@@ -290,11 +284,9 @@ class VariablesAleatoriasInteractivoApp:
             wraplength=1000
         ).pack(pady=(0, 10))
 
-        # Panel superior
         top_frame = tk.Frame(frame, bg="#f6fff6")
         top_frame.pack(fill="x", padx=10, pady=5)
 
-        # Intervalo [a,b]
         tk.Label(
             top_frame,
             text="a (inicio del intervalo):",
@@ -317,7 +309,6 @@ class VariablesAleatoriasInteractivoApp:
         self.entry_b.grid(row=0, column=3, padx=5, pady=5)
         self.entry_b.insert(0, "10")
 
-        # Intervalo [c,d] para probabilidad
         tk.Label(
             top_frame,
             text="c (inicio sub-intervalo):",
@@ -340,7 +331,6 @@ class VariablesAleatoriasInteractivoApp:
         self.entry_d.grid(row=1, column=3, padx=5, pady=5)
         self.entry_d.insert(0, "6")
 
-        # Botones
         btn_frame = tk.Frame(top_frame, bg="#f6fff6")
         btn_frame.grid(row=0, column=4, rowspan=2, padx=10, pady=5)
 
@@ -374,7 +364,6 @@ class VariablesAleatoriasInteractivoApp:
             command=self.limpiar_continua
         ).pack(pady=3, fill="x")
 
-        # Panel medio: resultado y gráfico
         middle_frame = tk.Frame(frame, bg="#f6fff6")
         middle_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
@@ -446,7 +435,6 @@ class VariablesAleatoriasInteractivoApp:
             messagebox.showerror("Error lógico", "Debe cumplirse a < b.")
             return
 
-        # Ajustar [c,d] al intervalo [a,b] (parte que realmente tiene densidad)
         c_ef = max(a, min(b, c))
         d_ef = max(a, min(b, d))
 
@@ -459,7 +447,6 @@ class VariablesAleatoriasInteractivoApp:
         media = (a + b) / 2.0
         varianza = (b - a) ** 2 / 12.0
 
-        # Mostrar texto
         self.text_resumen_continua.delete("1.0", tk.END)
         txt = ""
         txt += f"Intervalo de la VA: X ~ Uniforme({a:.3f}, {b:.3f})\n"
@@ -475,7 +462,6 @@ class VariablesAleatoriasInteractivoApp:
             txt += f"   = {prob:.4f}\n"
         self.text_resumen_continua.insert(tk.END, txt)
 
-        # Gráfico
         self.dibujar_grafico_continua(a, b, c_ef, d_ef, densidad)
 
     def dibujar_grafico_continua(self, a, b, c_ef, d_ef, densidad):
@@ -485,14 +471,12 @@ class VariablesAleatoriasInteractivoApp:
         fig, ax = plt.subplots(figsize=(5.5, 3.5))
         fig.patch.set_facecolor("#ffffff")
 
-        # Densidad uniforme
         x = np.linspace(a - (b - a) * 0.2, b + (b - a) * 0.2, 500)
         y = np.where((x >= a) & (x <= b), densidad, 0.0)
 
         ax.plot(x, y, color="#2980b9")
         ax.axhline(0, color="black", linewidth=1)
 
-        # Rectángulo sombreado entre c_ef y d_ef
         if c_ef < d_ef:
             xs = np.array([c_ef, d_ef])
             ys = np.array([densidad, densidad])
