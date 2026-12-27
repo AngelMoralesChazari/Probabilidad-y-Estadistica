@@ -253,12 +253,10 @@ class LeyMultiplicacionApp:
             PA_B = PA if PB > 0 else None
             PB_A = PB if PA > 0 else None
         else:
-            # Caso general: usamos lo que el alumno haya dado para completar
             PAB = PAB_input
             PA_B = PA_B_input
             PB_A = PB_A_input
 
-            # Necesitamos al menos DOS piezas entre {PAB, PA|B, PB|A}
             num_datos = sum(v is not None for v in [PAB, PA_B, PB_A])
             if num_datos < 1:
                 messagebox.showerror(
@@ -268,30 +266,19 @@ class LeyMultiplicacionApp:
                 )
                 return
 
-            # Completar faltantes con la ley de multiplicación
-            # Usamos relaciones:
-            # PAB = PB * P(A|B)
-            # PAB = PA * P(B|A)
 
-            # 1) Si tenemos PAB y P(A|B) falta PB → PB = PAB / P(A|B)
-            # 2) Si tenemos PAB y P(B|A) falta PA → PA = PAB / P(B|A)
-            # 3) Si tenemos P(A|B) y no PAB → PAB = PB * P(A|B)
-            # 4) Si tenemos P(B|A) y no PAB → PAB = PA * P(B|A)
 
-            # NOTA: como PA y PB ya vienen dados por el usuario, no los modificamos,
-            #       solo ajustamos PAB, P(A|B), P(B|A) con consistencia.
 
             if PAB is None and PA_B is not None:
-                PAB = PB * PA_B  # PAB = PB * P(A|B)
+                PAB = PB * PA_B
             if PAB is None and PB_A is not None:
-                PAB = PA * PB_A  # PAB = PA * P(B|A)
+                PAB = PA * PB_A
 
             if PAB is not None and PA_B is None and PB > 0:
                 PA_B = PAB / PB
             if PAB is not None and PB_A is None and PA > 0:
                 PB_A = PAB / PA
 
-        # Comprobaciones lógicas
         if PAB is None:
             messagebox.showerror(
                 "Datos insuficientes",
@@ -306,17 +293,14 @@ class LeyMultiplicacionApp:
             )
             return
 
-        # Recorte por precisión numérica
         PAB = max(0, min(1, PAB))
         if PA_B is not None:
             PA_B = max(0, min(1, PA_B))
         if PB_A is not None:
             PB_A = max(0, min(1, PB_A))
 
-        # Revisar independencia real aproximada
         independiente_real = abs(PAB - PA * PB) < 1e-6
 
-        # Mostrar texto
         self.text_resultados.delete("1.0", tk.END)
         lineas = []
         lineas.append(f"P(A)      = {PA:.4f}")
@@ -351,7 +335,6 @@ class LeyMultiplicacionApp:
 
         self.text_resultados.insert(tk.END, "\n".join(lineas))
 
-        # Dibujar gráfico
         self.dibujar_barras(PA, PB, PAB, PA_B, PB_A)
 
     def dibujar_barras(self, PA, PB, PAB, PA_B, PB_A):
@@ -387,7 +370,6 @@ class LeyMultiplicacionApp:
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ---------- Ejemplos y limpiar ----------
 
     def ejemplo_general(self):
         """
@@ -422,7 +404,6 @@ class LeyMultiplicacionApp:
 
         self.entry_PA.insert(0, "0.4")
         self.entry_PB.insert(0, "0.5")
-        # P(A ∩ B) se ajustará automáticamente a 0.4*0.5 en calcular()
         self.calcular()
 
     def limpiar(self):
