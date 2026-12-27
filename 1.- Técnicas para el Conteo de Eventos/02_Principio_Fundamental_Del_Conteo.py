@@ -170,7 +170,6 @@ class PrincipioConteoApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # teórica  
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -195,7 +194,6 @@ class PrincipioConteoApp:
         ).pack(padx=10, pady=8)
 
     def crear_campos_eventos(self):
-        # Eliminar campos anteriores
         for widget in self.eventos_frame.winfo_children():
             widget.destroy()
         self.campos_eventos.clear()
@@ -214,7 +212,6 @@ class PrincipioConteoApp:
             self.spin_eventos.delete(0, tk.END)
             self.spin_eventos.insert(0, "2")
 
-        # Crear filas para cada evento
         for i in range(1, num_eventos + 1):
             fila = tk.Frame(self.eventos_frame, bg="#ffffff")
             fila.pack(fill="x", padx=15, pady=2)
@@ -249,7 +246,6 @@ class PrincipioConteoApp:
         opciones = []
         descripciones = []
 
-        # Leer valores
         for i, (entry_desc, entry_opc) in enumerate(self.campos_eventos, start=1):
             desc = entry_desc.get().strip()
             if not desc:
@@ -268,17 +264,14 @@ class PrincipioConteoApp:
             descripciones.append(desc)
             opciones.append(n)
 
-        # Calcular total 
         total = 1
         for n in opciones:
             total *= n
 
-        # Actualizar texto total
         self.label_total.config(
             text=f"Total de resultados posibles: {total:,}".replace(",", " ")
         )
 
-        # Texto proceso
         self.text_proceso.delete("1.0", tk.END)
         proceso = "Total = "
         proceso += " × ".join(str(n) for n in opciones)
@@ -297,7 +290,6 @@ class PrincipioConteoApp:
 
         self.text_proceso.insert(tk.END, proceso + explicacion)
 
-        # Llenar tabla
         self.tree.delete(*self.tree.get_children())
         for i, (desc, n) in enumerate(zip(descripciones, opciones), start=1):
             self.tree.insert(
@@ -306,11 +298,9 @@ class PrincipioConteoApp:
                 values=(f"Evento {i}", desc, n)
             )
 
-        # Crear gráfica
         self.crear_grafica(opciones)
 
     def crear_grafica(self, opciones):
-        # Limpiar gráfica anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
 
@@ -335,10 +325,8 @@ class PrincipioConteoApp:
         canvas.get_tk_widget().pack(fill="both", expand=True)
 
     def limpiar(self):
-        # Reiniciar entradas de eventos
         self.crear_campos_eventos()
 
-        # Limpiar resultados
         self.label_total.config(text="Total de resultados posibles: -")
         self.text_proceso.delete("1.0", tk.END)
         self.tree.delete(*self.tree.get_children())
