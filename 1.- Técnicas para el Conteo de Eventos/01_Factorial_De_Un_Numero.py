@@ -7,7 +7,7 @@ import math
 class FactorialApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("📊 Factorial de un Número - Probabilidad y Estadística")
+        self.root.title("Factorial de un Número - Probabilidad y Estadística")
         self.root.geometry("900x700")
         self.root.configure(bg='#f0f0f0')
         
@@ -20,7 +20,7 @@ class FactorialApp:
         main_frame.pack(padx=20, pady=20, fill='both', expand=True)
         
         # Título
-        title_label = tk.Label(main_frame, text="🧮 Calculadora de Factorial", 
+        title_label = tk.Label(main_frame, text="Calculadora de Factorial", 
                                font=('Arial', 20, 'bold'), bg='#f0f0f0', fg='#2c3e50')
         title_label.pack(pady=10)
         
@@ -68,7 +68,7 @@ class FactorialApp:
         left_frame.pack(side='left', fill='both', expand=True, padx=5)
         
         # Proceso paso a paso
-        tk.Label(left_frame, text="📝 Proceso de Cálculo:", 
+        tk.Label(left_frame, text="Proceso de Cálculo:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(anchor='w', pady=5)
         
         self.text_proceso = tk.Text(left_frame, height=8, width=35, 
@@ -79,7 +79,7 @@ class FactorialApp:
         self.text_proceso.config(yscrollcommand=scrollbar_proceso.set)
         
         # Tabla de valores
-        tk.Label(left_frame, text="📋 Tabla de Factoriales:", 
+        tk.Label(left_frame, text="Tabla de Factoriales:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(anchor='w', pady=(10,5))
         
         # Tabla con scrollbar
@@ -104,7 +104,7 @@ class FactorialApp:
         right_frame = tk.Frame(content_frame, bg='#ffffff')
         right_frame.pack(side='right', fill='both', expand=True, padx=5)
         
-        tk.Label(right_frame, text="📈 Gráfica de Crecimiento:", 
+        tk.Label(right_frame, text="Gráfica de Crecimiento:", 
                 font=('Arial', 11, 'bold'), bg='#ffffff').pack(pady=5)
         
         self.canvas_frame = tk.Frame(right_frame, bg='#ffffff')
@@ -114,7 +114,7 @@ class FactorialApp:
         info_frame = tk.Frame(main_frame, bg='#e8f4f8', relief='solid', bd=1)
         info_frame.pack(pady=10, padx=10, fill='x')
         
-        info_text = """ℹ️ El factorial de un número n (n!) es el producto de todos los números enteros positivos desde 1 hasta n.
+        info_text = """El factorial de un número n (n!) es el producto de todos los números enteros positivos desde 1 hasta n.
         Ejemplo: 5! = 5 × 4 × 3 × 2 × 1 = 120  |  Por definición: 0! = 1"""
         
         tk.Label(info_frame, text=info_text, font=('Arial', 9), 
@@ -139,7 +139,7 @@ class FactorialApp:
             resultado = math.factorial(n)
             
             # Mostrar resultado principal
-            self.label_resultado.config(text=f"✨ {n}! = {resultado:,}")
+            self.label_resultado.config(text=f"{n}! = {resultado:,}")
             
             # Mostrar proceso paso a paso
             self.text_proceso.delete(1.0, tk.END)
