@@ -17,7 +17,6 @@ class LeyMultiplicacionApp:
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         tk.Label(
             main_frame,
             text="Ley de Multiplicación de Probabilidades",
@@ -35,11 +34,9 @@ class LeyMultiplicacionApp:
             wraplength=900
         ).pack(pady=(0, 10))
 
-        # ---------- Entradas ----------
         input_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         input_frame.pack(fill="x", padx=5, pady=5)
 
-        # P(A)
         tk.Label(
             input_frame,
             text="P(A):",
@@ -51,7 +48,6 @@ class LeyMultiplicacionApp:
         self.entry_PA.insert(0, "0.6")
         self.entry_PA.grid(row=0, column=1, padx=5, pady=8)
 
-        # P(B)
         tk.Label(
             input_frame,
             text="P(B):",
@@ -63,7 +59,6 @@ class LeyMultiplicacionApp:
         self.entry_PB.insert(0, "0.5")
         self.entry_PB.grid(row=0, column=3, padx=5, pady=8)
 
-        # P(A ∩ B)
         tk.Label(
             input_frame,
             text="P(A ∩ B):",
@@ -75,7 +70,6 @@ class LeyMultiplicacionApp:
         self.entry_PAB.insert(0, "0.3")
         self.entry_PAB.grid(row=1, column=1, padx=5, pady=8)
 
-        # P(A | B)
         tk.Label(
             input_frame,
             text="P(A | B):",
@@ -87,7 +81,6 @@ class LeyMultiplicacionApp:
         self.entry_PA_B.insert(0, "")
         self.entry_PA_B.grid(row=1, column=3, padx=5, pady=8)
 
-        # P(B | A)
         tk.Label(
             input_frame,
             text="P(B | A):",
@@ -99,7 +92,6 @@ class LeyMultiplicacionApp:
         self.entry_PB_A.insert(0, "")
         self.entry_PB_A.grid(row=1, column=5, padx=5, pady=8)
 
-        # Independencia
         self.var_indep = tk.BooleanVar(value=False)
         chk_indep = tk.Checkbutton(
             input_frame,
@@ -112,7 +104,6 @@ class LeyMultiplicacionApp:
         )
         chk_indep.grid(row=2, column=0, columnspan=6, padx=10, pady=8, sticky="w")
 
-        # Botones
         btn_frame = tk.Frame(input_frame, bg="#ffffff")
         btn_frame.grid(row=3, column=0, columnspan=6, pady=10)
 
@@ -156,11 +147,9 @@ class LeyMultiplicacionApp:
             command=self.limpiar
         ).pack(side="left", padx=5)
 
-        # ---------- Resultados ----------
         results_frame = tk.Frame(main_frame, bg="#f0f0f0")
         results_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda: texto
         left_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
@@ -180,7 +169,6 @@ class LeyMultiplicacionApp:
         )
         self.text_resultados.pack(fill="both", expand=True, padx=10, pady=5)
 
-        # Derecha: gráfico
         right_frame = tk.Frame(results_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
@@ -194,7 +182,6 @@ class LeyMultiplicacionApp:
         self.canvas_frame = tk.Frame(right_frame, bg="#ffffff")
         self.canvas_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # ---------- Info teórica ----------
         info_frame = tk.Frame(main_frame, bg="#e8f4f8", bd=1, relief="solid")
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
@@ -217,7 +204,6 @@ class LeyMultiplicacionApp:
             wraplength=950
         ).pack(fill="x", padx=10, pady=8)
 
-    # ---------- Lógica ----------
 
     def leer_prob_opcional(self, entry):
         """Devuelve None si está vacío, o el valor float si es válido en [0,1]."""
@@ -244,12 +230,9 @@ class LeyMultiplicacionApp:
 
     def toggle_independencia(self):
         """Si son independientes, fijar P(A∩B) = P(A)·P(B) (cuando se calcule)."""
-        # No deshabilitamos nada aquí, solo dejamos una marca lógica.
-        # El cálculo se ajusta en self.calcular().
         pass
 
     def calcular(self):
-        # Leer P(A) y P(B) obligatorios
         try:
             PA = self.leer_prob_obligatoria(self.entry_PA, "P(A)")
             PB = self.leer_prob_obligatoria(self.entry_PB, "P(B)")
@@ -257,7 +240,6 @@ class LeyMultiplicacionApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Leer otros (opcionales o definidos según independencia)
         try:
             PAB_input = self.leer_prob_opcional(self.entry_PAB)
             PA_B_input = self.leer_prob_opcional(self.entry_PA_B)
@@ -266,10 +248,8 @@ class LeyMultiplicacionApp:
             messagebox.showerror("Error de entrada", str(e))
             return
 
-        # Si independencia marcada, priorizar P(A∩B) = P(A)·P(B)
         if self.var_indep.get():
             PAB = PA * PB
-            # Condicionales se deducen
             PA_B = PA if PB > 0 else None
             PB_A = PB if PA > 0 else None
         else:
