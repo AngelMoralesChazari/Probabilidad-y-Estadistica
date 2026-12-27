@@ -165,7 +165,7 @@ class MedidasTendenciaCentralDiscretasApp:
         bottom_frame.pack(fill="x", padx=10, pady=(5, 0))
 
         expl = (
-            "ℹ️ Recordatorio:\n"
+            "Recordatorio:\n"
             "   • Media (esperanza): E[X] = Σ x·P(X=x)\n"
             "   • Mediana: valor m tal que P(X ≤ m) ≥ 0.5 y P(X ≥ m) ≥ 0.5\n"
             "   • Moda: valor(es) x con P(X=x) máxima.\n"
