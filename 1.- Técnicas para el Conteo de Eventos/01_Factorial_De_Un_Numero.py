@@ -98,7 +98,6 @@ class FactorialApp:
         self.canvas_frame = tk.Frame(right_frame, bg='#ffffff')
         self.canvas_frame.pack(fill='both', expand=True)
         
-        # Información adicional
         info_frame = tk.Frame(main_frame, bg='#e8f4f8', relief='solid', bd=1)
         info_frame.pack(pady=10, padx=10, fill='x')
         
@@ -123,13 +122,10 @@ class FactorialApp:
                 self.entry_numero.delete(0, tk.END)
                 self.entry_numero.insert(0, "20")
             
-            # Calcular factorial
             resultado = math.factorial(n)
             
-            # Mostrar resultado principal
             self.label_resultado.config(text=f"{n}! = {resultado:,}")
             
-            # Mostrar proceso paso a paso
             self.text_proceso.delete(1.0, tk.END)
             if n == 0:
                 self.text_proceso.insert(tk.END, "Por definición:\n0! = 1")
@@ -138,7 +134,6 @@ class FactorialApp:
                 factores = " × ".join([str(i) for i in range(n, 0, -1)])
                 proceso += factores + f"\n\n"
                 
-                # Cálculo paso a paso
                 proceso += "Cálculo paso a paso:\n"
                 acumulado = 1
                 for i in range(1, n+1):
@@ -147,32 +142,26 @@ class FactorialApp:
                 
                 self.text_proceso.insert(tk.END, proceso)
             
-            # Llenar tabla
             self.tree.delete(*self.tree.get_children())
             for i in range(n+1):
                 fact = math.factorial(i)
                 self.tree.insert('', 'end', values=(i, f"{fact:,}"))
             
-            # Crear gráfica
             self.crear_grafica(n)
             
         except ValueError:
             messagebox.showerror("Error", "Por favor ingresa un número entero válido")
     
     def crear_grafica(self, n):
-        # Limpiar canvas anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
         
-        # Crear figura
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 4))
         fig.patch.set_facecolor('#ffffff')
         
-        # Datos
         x = list(range(n+1))
         y = [math.factorial(i) for i in x]
         
-        # Gráfica lineal
         ax1.plot(x, y, marker='o', linewidth=2, markersize=6, 
                 color='#3498db', markerfacecolor='#e74c3c')
         ax1.set_xlabel('n', fontsize=10, fontweight='bold')
@@ -181,7 +170,6 @@ class FactorialApp:
         ax1.grid(True, alpha=0.3)
         ax1.set_facecolor('#f8f9fa')
         
-        # Gráfica de barras
         ax2.bar(x, y, color='#2ecc71', alpha=0.7, edgecolor='#27ae60', linewidth=1.5)
         ax2.set_xlabel('n', fontsize=10, fontweight='bold')
         ax2.set_ylabel('n!', fontsize=10, fontweight='bold')
@@ -191,7 +179,6 @@ class FactorialApp:
         
         plt.tight_layout()
         
-        # Integrar en tkinter
         canvas = FigureCanvasTkAgg(fig, master=self.canvas_frame)
         canvas.draw()
         canvas.get_tk_widget().pack(fill='both', expand=True)
