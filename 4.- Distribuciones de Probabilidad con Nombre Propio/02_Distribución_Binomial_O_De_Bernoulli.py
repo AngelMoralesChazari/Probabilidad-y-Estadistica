@@ -31,7 +31,6 @@ class BernoulliBinomialApp:
         self._crear_tab_bernoulli()
         self._crear_tab_binomial()
 
-    # ------------------- Bernoulli -------------------
     def _crear_tab_bernoulli(self):
         f = self.tab_bernoulli
         tk.Label(f, text="Distribución Bernoulli: X ∈ {0,1}", font=("Arial", 13, "bold"),
@@ -105,7 +104,6 @@ class BernoulliBinomialApp:
         txt += f"Desviación estándar σ = {sd:.6f}\n"
         self.text_ber.insert(tk.END, txt)
 
-        # Gráfico
         for w in self.canvas_ber_frame.winfo_children():
             w.destroy()
         fig, ax = plt.subplots(figsize=(5.5, 3.5))
@@ -122,7 +120,6 @@ class BernoulliBinomialApp:
         canvas = FigureCanvasTkAgg(fig, master=self.canvas_ber_frame)
         canvas.draw(); canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # ------------------- Binomial -------------------
     def _crear_tab_binomial(self):
         f = self.tab_binomial
         tk.Label(f, text="Distribución Binomial: X ~ Binomial(n, p)", font=("Arial", 13, "bold"),
@@ -223,7 +220,6 @@ class BernoulliBinomialApp:
         var = n * p * (1 - p)
         sd = var ** 0.5
 
-        # Texto
         self.text_bin.delete("1.0", tk.END)
         txt = f"Distribución Binomial(n={n}, p={p:.4f})\n\n"
         txt += f"Media E[X] = n·p = {mean:.6f}\n"
