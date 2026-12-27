@@ -7,7 +7,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 class OrdenacionesApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("🔄 Conteo de Ordenaciones de Eventos (Permutaciones)")
+        self.root.title("Conteo de Ordenaciones de Eventos (Permutaciones)")
         self.root.geometry("950x650")
         self.root.configure(bg="#f0f0f0")
 
@@ -21,7 +21,7 @@ class OrdenacionesApp:
         # Título
         title_label = tk.Label(
             main_frame,
-            text="🔄 Conteo de Ordenaciones de Eventos",
+            text="Conteo de Ordenaciones de Eventos",
             font=("Arial", 20, "bold"),
             bg="#f0f0f0",
             fg="#2c3e50"
@@ -117,7 +117,7 @@ class OrdenacionesApp:
         # Cálculo paso a paso
         tk.Label(
             left_frame,
-            text="📝 Cálculo paso a paso:",
+            text="Cálculo paso a paso:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(5, 0))
@@ -133,7 +133,7 @@ class OrdenacionesApp:
         # Tabla resumen
         tk.Label(
             left_frame,
-            text="📋 Resumen de valores:",
+            text="Resumen de valores:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(10, 0))
@@ -171,7 +171,7 @@ class OrdenacionesApp:
 
         tk.Label(
             right_frame,
-            text="📈 Comparación de valores factoriales y P(n, k):",
+            text="Comparación de valores factoriales y P(n, k):",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -184,7 +184,7 @@ class OrdenacionesApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Ordenaciones y permutaciones:\n"
+            "Ordenaciones y permutaciones:\n"
             "Si tenemos n elementos distintos y queremos ordenarlos tomando k de ellos (sin repetición),\n"
             "el número de ordenaciones posibles es la permutación:\n"
             "    P(n, k) = n × (n-1) × (n-2) × ... × (n-k+1) = n! / (n-k)!\n"
