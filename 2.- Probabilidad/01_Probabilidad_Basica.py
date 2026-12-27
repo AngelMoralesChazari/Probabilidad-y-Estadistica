@@ -8,7 +8,7 @@ from math import gcd
 class ProbabilidadBasicaApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("📊 Probabilidad Básica - Definición Clásica")
+        self.root.title("Probabilidad Básica - Definición Clásica")
         self.root.geometry("900x700")
         self.root.configure(bg="#f0f0f0")
 
@@ -21,7 +21,7 @@ class ProbabilidadBasicaApp:
         # Título
         title_label = tk.Label(
             main_frame,
-            text="📊 Probabilidad Básica",
+            text="Probabilidad Básica",
             font=("Arial", 20, "bold"),
             bg="#f0f0f0",
             fg="#2c3e50"
@@ -123,7 +123,7 @@ class ProbabilidadBasicaApp:
 
         tk.Label(
             left_frame,
-            text="📝 Resultados:",
+            text="Resultados:",
             font=("Arial", 13, "bold"),
             bg="#ffffff",
             fg="#2c3e50"
@@ -150,7 +150,7 @@ class ProbabilidadBasicaApp:
         # Explicación
         tk.Label(
             left_frame,
-            text="📖 Explicación paso a paso:",
+            text="Explicación paso a paso:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(anchor="w", padx=10, pady=(10, 0))
@@ -169,7 +169,7 @@ class ProbabilidadBasicaApp:
 
         tk.Label(
             right_frame,
-            text="📊 Gráfica:",
+            text="Gráfica:",
             font=("Arial", 11, "bold"),
             bg="#ffffff"
         ).pack(pady=5)
@@ -182,7 +182,7 @@ class ProbabilidadBasicaApp:
         info_frame.pack(fill="x", padx=5, pady=(5, 0))
 
         info_text = (
-            "ℹ️ Probabilidad Clásica (Laplace): "
+            "Probabilidad Clásica (Laplace): "
             "P(A) = (casos favorables) / (casos posibles). "
             "Supone que todos los resultados son igualmente probables. "
             "El valor siempre está entre 0 (imposible) y 1 (seguro). "
