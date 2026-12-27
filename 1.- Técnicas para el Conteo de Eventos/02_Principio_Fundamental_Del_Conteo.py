@@ -11,15 +11,12 @@ class PrincipioConteoApp:
         self.root.geometry("1000x700")
         self.root.configure(bg="#f0f0f0")
 
-        # Estilo 
         style = ttk.Style()
         style.theme_use("clam")
 
-        # Frame principal
         main_frame = tk.Frame(root, bg="#f0f0f0")
         main_frame.pack(fill="both", expand=True, padx=15, pady=15)
 
-        # Título
         title_label = tk.Label(
             main_frame,
             text="Principio Fundamental de Conteo",
@@ -29,7 +26,6 @@ class PrincipioConteoApp:
         )
         title_label.pack(pady=5)
 
-        # Descripción corta
         desc_label = tk.Label(
             main_frame,
             text="Multiplica el número de opciones de cada etapa para obtener el número total de resultados posibles.",
@@ -39,7 +35,6 @@ class PrincipioConteoApp:
         )
         desc_label.pack(pady=(0, 10))
 
-        # Sección configuración número de eventos 
         config_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         config_frame.pack(fill="x", padx=5, pady=5)
 
@@ -93,22 +88,18 @@ class PrincipioConteoApp:
         )
         btn_limpiar.pack(side="left", padx=10)
 
-        # Sección de entrada de opciones por evento 
         self.eventos_frame = tk.Frame(main_frame, bg="#ffffff", bd=2, relief="raised")
         self.eventos_frame.pack(fill="x", padx=5, pady=5)
 
         self.campos_eventos = []
         self.crear_campos_eventos()
 
-        # Sección de resultados 
         resultados_frame = tk.Frame(main_frame, bg="#f0f0f0")
         resultados_frame.pack(fill="both", expand=True, padx=5, pady=5)
 
-        # Izquierda
         left_frame = tk.Frame(resultados_frame, bg="#ffffff", bd=2, relief="raised")
         left_frame.pack(side="left", fill="both", expand=True, padx=5, pady=5)
 
-        # Resultado total
         self.label_total = tk.Label(
             left_frame,
             text="Total de resultados posibles: -",
@@ -118,7 +109,6 @@ class PrincipioConteoApp:
         )
         self.label_total.pack(pady=(10, 5))
 
-        # Proceso paso a paso
         tk.Label(
             left_frame,
             text="Cálculo paso a paso:",
@@ -134,7 +124,6 @@ class PrincipioConteoApp:
         )
         self.text_proceso.pack(fill="x", padx=10, pady=5)
 
-        # Tabla de eventos
         tk.Label(
             left_frame,
             text="Tabla de eventos y opciones:",
@@ -168,7 +157,6 @@ class PrincipioConteoApp:
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar_table.pack(side="right", fill="y")
 
-        # Derecha: gráfica 
         right_frame = tk.Frame(resultados_frame, bg="#ffffff", bd=2, relief="raised")
         right_frame.pack(side="right", fill="both", expand=True, padx=5, pady=5)
 
