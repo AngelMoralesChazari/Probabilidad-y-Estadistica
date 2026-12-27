@@ -238,33 +238,25 @@ class MedidasDispersionDiscretasApp:
         x_vals = [t[0] for t in pares]
         p_vals = [t[1] for t in pares]
 
-        # Media
         media = sum(x * p for x, p in zip(x_vals, p_vals))
 
-        # Distribución acumulada
         acum = []
         total = 0.0
         for p in p_vals:
             total += p
             acum.append(total)
 
-        # Varianza
         varianza = sum((x - media) ** 2 * p for x, p in zip(x_vals, p_vals))
         desv = varianza ** 0.5
 
-        # Rango
         rango = x_vals[-1] - x_vals[0]
 
-        # Cuartiles Q1 y Q3 (basados en F(x))
         Q1 = self.calcular_cuartil(x_vals, acum, 0.25)
         Q3 = self.calcular_cuartil(x_vals, acum, 0.75)
         IQR = Q3 - Q1
 
-        # Completar tabla
         self.tree.delete(*self.tree.get_children())
         for x, p, F in zip(x_vals, p_vals, acum):
-            # (x-μ)² lo mostramos solo como referencia numérica
-            # y (x-μ)²·p como contribución a la varianza
             des_sq = (x - media) ** 2
             contrib = des_sq * p
             self.tree.insert(
@@ -278,7 +270,6 @@ class MedidasDispersionDiscretasApp:
                 )
             )
 
-        # Texto de resultados
         self.text_resultados.delete("1.0", tk.END)
         txt = ""
         if aviso:
@@ -302,7 +293,6 @@ class MedidasDispersionDiscretasApp:
         txt += f"   IQR = Q3 - Q1 = {IQR:.4f}\n"
         self.text_resultados.insert(tk.END, txt)
 
-        # Gráfico
         self.dibujar_grafico(x_vals, p_vals, media, Q1, Q3)
 
     def calcular_cuartil(self, x_vals, acum, q):
@@ -320,19 +310,15 @@ class MedidasDispersionDiscretasApp:
         fig, ax = plt.subplots(figsize=(5.5, 4))
         fig.patch.set_facecolor("#ffffff")
 
-        # Barras
         ax.bar(x_vals, p_vals, color="#3498db", width=0.6, label="P(X=x)")
 
-        # Sombrear rango intercuartílico (IQR)
         xs_iqr = [x for x in x_vals if Q1 <= x <= Q3]
         ys_iqr = [p for x, p in zip(x_vals, p_vals) if Q1 <= x <= Q3]
         if xs_iqr:
             ax.bar(xs_iqr, ys_iqr, color="#a5d6a7", width=0.6, label="Valores entre Q1 y Q3")
 
-        # Línea vertical para la media
         ax.axvline(media, color="#e74c3c", linestyle="--", linewidth=2, label=f"Media ≈ {media:.2f}")
 
-        # Marcar Q1 y Q3
         ax.axvline(Q1, color="#2ecc71", linestyle="-.", linewidth=1.8, label=f"Q1 ≈ {Q1:.2f}")
         ax.axvline(Q3, color="#9b59b6", linestyle="-.", linewidth=1.8, label=f"Q3 ≈ {Q3:.2f}")
 
