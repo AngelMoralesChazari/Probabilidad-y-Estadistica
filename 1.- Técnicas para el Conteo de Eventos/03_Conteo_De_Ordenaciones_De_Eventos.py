@@ -203,7 +203,6 @@ class OrdenacionesApp:
             messagebox.showerror("Error", "n debe ser un entero positivo antes de usar k = n.")
 
     def calcular(self):
-        # Leer n y k
         try:
             n = int(self.entry_n.get())
             k = int(self.entry_k.get())
@@ -232,22 +231,18 @@ class OrdenacionesApp:
             messagebox.showerror("Error", "n y k deben ser enteros positivos.")
             return
 
-        # Cálculos factoriales
         n_fact = math.factorial(n)
         n_k_fact = math.factorial(n - k)
         p_nk = n_fact // n_k_fact
 
-        # Resultado principal
         self.label_resultado.config(
             text=f"P({n}, {k}) = {p_nk:,}".replace(",", " ")
         )
 
-        # Texto paso a paso
         self.text_pasos.delete("1.0", tk.END)
 
         pasos = []
-        # Forma producto directo
-        terminos = [str(n - i) for i in range(k)]  # n, n-1, ..., n-k+1
+        terminos = [str(n - i) for i in range(k)]
         producto_str = " × ".join(terminos)
 
         pasos.append(f"P({n}, {k}) = {producto_str}")
@@ -267,7 +262,6 @@ class OrdenacionesApp:
 
         self.text_pasos.insert(tk.END, "\n".join(pasos))
 
-        # Tabla
         self.tree.delete(*self.tree.get_children())
         self.tree.insert(
             "",
@@ -281,11 +275,9 @@ class OrdenacionesApp:
             )
         )
 
-        # Gráfica
         self.crear_grafica(n_fact, n_k_fact, p_nk)
 
     def crear_grafica(self, n_fact, n_k_fact, p_nk):
-        # Limpiar cualquier gráfica anterior
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
 
@@ -303,7 +295,6 @@ class OrdenacionesApp:
         ax.grid(axis="y", alpha=0.3)
         ax.set_facecolor("#f8f9fa")
 
-        # Mostrar los valores encima de las barras (si no son demasiado grandes)
         for i, v in enumerate(valores):
             ax.text(
                 i,
