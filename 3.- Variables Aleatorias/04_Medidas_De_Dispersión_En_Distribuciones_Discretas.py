@@ -169,7 +169,7 @@ class MedidasDispersionDiscretasApp:
         bottom_frame.pack(fill="x", padx=10, pady=(5, 0))
 
         expl = (
-            "ℹ️ Recordatorio:\n"
+            "Recordatorio:\n"
             "   • Varianza: Var(X) = Σ (x - μ)² · P(X=x)\n"
             "   • Desviación estándar: σ = √Var(X)\n"
             "   • Rango: max(X) − min(X)\n"
