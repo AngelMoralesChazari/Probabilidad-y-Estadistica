@@ -229,10 +229,9 @@ class BernoulliBinomialApp:
         txt += f"P(X ≤ {k2}) = {acum_k2:.6f}\n"
         self.text_bin.insert(tk.END, txt)
 
-        # Tabla
         self.tree_bin.delete(*self.tree_bin.get_children())
         acum = 0.0
-        max_display = min(n, 60)  # evitar tablas gigantes
+        max_display = min(n, 60)
         for i in range(n + 1 if n <= 60 else max_display + 1):
             pi = binom_pmf(n, p, i)
             acum += pi
@@ -240,7 +239,6 @@ class BernoulliBinomialApp:
         if n > 60:
             self.tree_bin.insert("", "end", values=("...", "...", "..."))
 
-        # Gráfico
         for w in self.canvas_bin_frame.winfo_children():
             w.destroy()
         fig, ax = plt.subplots(figsize=(6, 4.2))
@@ -253,10 +251,8 @@ class BernoulliBinomialApp:
         ax.set_ylim(0, max(ys) * 1.2 if ys else 1)
         ax.grid(axis="y", linestyle="--", alpha=0.4)
 
-        # Highlight P(X=k)
         if k in xs:
             ax.bar([k], [binom_pmf(n, p, k)], color="#e74c3c", width=0.6)
-        # Shade cumulative up to k2
         if k2 in xs:
             xs_shade = [i for i in xs if i <= k2]
             ys_shade = [binom_pmf(n, p, i) for i in xs_shade]
