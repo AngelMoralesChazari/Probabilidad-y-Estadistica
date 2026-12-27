@@ -4,13 +4,10 @@ import subprocess
 import tkinter as tk
 from tkinter import messagebox
 
-# Nombre de este archivo, para no incluirlo como app
 THIS_FILE = os.path.basename(__file__)
 
-# Directorio donde están las apps (.py)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Proceso actual de la app lanzada
 current_process = None
 
 
